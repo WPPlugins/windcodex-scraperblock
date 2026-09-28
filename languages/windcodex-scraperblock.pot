@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WindCodex ScraperBlock 1.0.1\n"
+"Project-Id-Version: WindCodex ScraperBlock 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-scraperblock\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-29T06:00:47+00:00\n"
+"POT-Creation-Date: 2026-09-28T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: windcodex-scraperblock\n"
@@ -250,4 +250,20 @@ msgstr ""
 #. translators: %s: ScraperBlock Pro plugin URL
 #: windcodex-scraperblock.php:47
 msgid "<strong>WindCodex ScraperBlock</strong> cannot be activated while <strong>ScraperBlock Pro</strong> is active."
+msgstr ""
+
+#: admin/views/settings-page.php:89
+msgid "Allow AI Search Bots"
+msgstr ""
+
+#: admin/views/settings-page.php:89
+msgid "Let OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User and MistralAI-User read your pages so your store can appear in AI answers. AI training crawlers stay blocked."
+msgstr ""
+
+#: admin/class-scraperblock-admin.php:261
+msgid "Docs"
+msgstr ""
+
+#: admin/views/settings-page.php:29
+msgid "Support Forum"
 msgstr ""
