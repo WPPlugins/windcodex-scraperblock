@@ -2247,6 +2247,7 @@
 	position: relative;
 	flex-shrink: 0;
 }
+
 .gg-help-btn {
 	display: inline-flex;
 	align-items: center;
@@ -2264,32 +2265,43 @@
 	cursor: pointer;
 	transition: background .15s ease;
 }
+
 .gg-help-btn .dashicons {
 	font-size: 18px;
 	width: 18px;
 	height: 18px;
 }
+
 .gg-help-btn:hover,
-.gg-help-btn.is-open { background: var(--gg-accent-light); }
+.gg-help-btn.is-open {
+	background: var(--gg-accent-light);
+}
+
 .gg-help-btn:focus-visible {
 	outline: 2px solid var(--gg-accent);
 	outline-offset: 2px;
 	box-shadow: none;
 }
+
 .gg-help-dropdown {
 	position: absolute;
 	top: calc(100% + 8px);
 	right: 0;
 	z-index: 9999;
 	min-width: 200px;
-	line-height: 1.4; /* the header card sets 32px; keep rows compact like Ops */
+	line-height: 1.4;
+	/* the header card sets 32px; keep rows compact like Ops */
 	overflow: hidden;
 	background: var(--gg-surface);
 	border: 0.5px solid var(--gg-border);
 	border-radius: 10px;
 	box-shadow: 0 4px 20px rgba(15, 23, 42, .12), 0 1px 3px rgba(15, 23, 42, .05);
 }
-.gg-help-dropdown[hidden] { display: none; }
+
+.gg-help-dropdown[hidden] {
+	display: none;
+}
+
 .gg-help-dropdown .gg-help-item {
 	display: flex;
 	align-items: center;
@@ -2302,7 +2314,11 @@
 	border-bottom: 0.5px solid var(--gg-border);
 	transition: background .12s ease, color .12s ease;
 }
-.gg-help-dropdown .gg-help-item:last-child { border-bottom: none; }
+
+.gg-help-dropdown .gg-help-item:last-child {
+	border-bottom: none;
+}
+
 .gg-help-dropdown .gg-help-item:hover,
 .gg-help-dropdown .gg-help-item:focus {
 	background: #F1F5F9;
@@ -2310,10 +2326,12 @@
 	box-shadow: none;
 	outline: none;
 }
+
 .gg-help-dropdown .gg-help-item:focus-visible {
 	outline: 2px solid var(--gg-accent);
 	outline-offset: -2px;
 }
+
 .gg-help-dropdown .gg-help-item-icon {
 	font-size: 16px;
 	width: 16px;
@@ -2322,21 +2340,24 @@
 	color: var(--gg-text-3);
 	transition: color .12s ease;
 }
+
 .gg-help-dropdown .gg-help-item:hover .gg-help-item-icon,
-.gg-help-dropdown .gg-help-item:focus .gg-help-item-icon { color: var(--gg-accent); }
+.gg-help-dropdown .gg-help-item:focus .gg-help-item-icon {
+	color: var(--gg-accent);
+}
 
 /* ── Notices ────────────────────────────────────────────────────── */
 /* Self-contained CSS variables — review notice renders via         */
 /* admin_notices outside .gg-wrap; pro banner is inline inside it.  */
 .gg-pro-notice,
 .gg-review-notice {
-	--gg-accent:       #6347EB;
-	--gg-brand:        #2E266D;
+	--gg-accent: #6347EB;
+	--gg-brand: #2E266D;
 	--gg-accent-light: #F3F0FF;
-	--gg-border:       #E2E8F0;
-	--gg-text:         #0F172A;
-	--gg-text-2:       #475569;
-	--gg-radius-sm:    6px;
+	--gg-border: #E2E8F0;
+	--gg-text: #0F172A;
+	--gg-text-2: #475569;
+	--gg-radius-sm: 6px;
 }
 
 /* ── Pro upsell banner ──────────────────────────────────────────── */
@@ -2352,16 +2373,19 @@
 	border-left: none;
 	border-radius: 8px;
 }
+
 .gg-pro-notice-text {
 	font-size: 13px;
 	color: rgba(255, 255, 255, .88);
 	line-height: 1.5;
 	margin: 0;
 }
+
 .gg-pro-notice-text strong {
 	color: #fff;
 	font-size: 14px;
 }
+
 .gg-pro-notice-cta {
 	display: inline-flex;
 	align-items: center;
@@ -2376,6 +2400,7 @@
 	flex-shrink: 0;
 	transition: background .15s, color .15s;
 }
+
 .gg-pro-notice-cta:hover {
 	background: var(--gg-accent-light);
 	color: var(--gg-brand) !important;
@@ -2389,12 +2414,14 @@
 	padding: 16px 20px 14px;
 	margin-bottom: 16px;
 }
+
 .gg-review-notice-title {
 	font-size: 16px;
 	font-weight: 700;
 	color: var(--gg-brand);
 	margin: 0 0 6px;
 }
+
 .gg-review-notice-body {
 	font-size: 13px;
 	color: var(--gg-text-2);
@@ -2402,6 +2429,7 @@
 	margin: 0 0 14px;
 	max-width: 680px;
 }
+
 .gg-review-notice-actions {
 	display: flex;
 	align-items: center;
@@ -2411,6 +2439,7 @@
 	border-top: 1px solid rgba(99, 71, 235, .15);
 	margin: 0;
 }
+
 .gg-review-btn {
 	display: inline-flex;
 	align-items: center;
@@ -2424,6 +2453,7 @@
 	line-height: 1.4;
 	transition: background .12s, color .12s, border-color .12s;
 }
+
 .gg-review-btn-primary {
 	padding: 8px 18px;
 	background: linear-gradient(135deg, var(--gg-brand) 0%, var(--gg-accent) 100%);
@@ -2433,28 +2463,70 @@
 	font-weight: 700;
 	text-decoration: none !important;
 }
+
 .gg-review-btn-primary:hover {
 	background: linear-gradient(135deg, #241D5C 0%, #5238D4 100%);
 	color: #fff !important;
 }
+
 .gg-review-btn-secondary {
 	padding: 7px 14px;
 	background: #fff;
 	color: var(--gg-text-2) !important;
 	border: 1.5px solid var(--gg-border);
 }
+
 .gg-review-btn-secondary:hover {
 	background: #fff;
 	color: var(--gg-accent) !important;
 	border-color: var(--gg-accent);
 }
+
 .gg-review-btn-link {
 	padding: 6px 8px;
 	background: transparent;
 	color: var(--gg-text-2);
 	border: 1.5px solid transparent;
 }
+
 .gg-review-btn-link:hover {
 	color: var(--gg-accent);
 	text-decoration: underline;
+}
+
+/* Allowed bot groups */
+.gg-cat-list {
+	display: grid;
+	gap: 10px;
+}
+
+.gg-cat-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.gg-cat-item input[type="checkbox"] {
+	margin-top: 3px;
+}
+
+.gg-cat-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.gg-cat-title {
+	font-weight: 600;
+}
+
+.gg-cat-count {
+	font-weight: 400;
+	color: var(--gg-text-3);
+}
+
+.gg-cat-desc {
+	font-size: 12px;
+	color: var(--gg-text-3);
 }

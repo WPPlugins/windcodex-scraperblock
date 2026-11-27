@@ -52,6 +52,12 @@
 			return;
 		}
 		Object.keys(settings).forEach(function (key) {
+			if (Array.isArray(settings[key])) {
+				$('[name="scraperblock_settings[' + key + '][]"]').each(function () {
+					$(this).prop('checked', settings[key].indexOf($(this).val()) !== -1);
+				});
+				return;
+			}
 			var selector = '[name="scraperblock_settings[' + key + ']"]';
 			var $field = $(selector);
 			if (!$field.length) {
@@ -104,6 +110,27 @@
 	if (!$form.length || !cfg.ajaxUrl || !cfg.saveAction || !cfg.saveNonce) {
 		return;
 	}
+
+	$('#gg-add-my-ip').on('click', function () {
+		var $box = $('#gg-allowed-ips');
+		var ip = (cfg.myIp || '').toString();
+		if (!ip) {
+			showToast(i18n.ip_unknown || 'Could not detect your IP address.', 'error');
+			return;
+		}
+		var lines = ($box.val() || '').toString().split(/[\s,]+/).filter(Boolean);
+		if (lines.indexOf(ip) !== -1) {
+			showToast(i18n.ip_exists || 'Your IP is already on the list.', 'error');
+			return;
+		}
+		if (lines.length >= (cfg.maxAllowedIps || 10)) {
+			showToast(i18n.ip_limit || 'The safe list is full.', 'error');
+			return;
+		}
+		lines.push(ip);
+		$box.val(lines.join('\n'));
+		showToast(i18n.ip_added || 'Your IP was added. Save settings to apply.', 'success');
+	});
 
 	$saveBtn.on('click', function () {
 		$form.trigger('submit');

@@ -46,6 +46,13 @@ class ScraperBlock_Admin {
 		$clean['custom_user_agents']       = sanitize_textarea_field( (string) ( $input['custom_user_agents'] ?? '' ) );
 		$clean['allow_ai_search_bots']     = ( $input['allow_ai_search_bots'] ?? '' ) === 'yes' ? 'yes' : 'no';
 
+		$clean['allowed_ips']              = implode( "\n", ScraperBlock_Rules::parse_ip_list( (string) ( $input['allowed_ips'] ?? '' ), ScraperBlock_Rules::MAX_ALLOWED_IPS ) );
+
+		$posted_categories = isset( $input['allowed_bot_categories'] ) && is_array( $input['allowed_bot_categories'] )
+			? array_map( 'sanitize_key', $input['allowed_bot_categories'] )
+			: array();
+		$clean['allowed_bot_categories']   = array_values( array_intersect( array_keys( $this->rules->get_bot_categories() ), $posted_categories ) );
+
 		ScraperBlock_Htaccess::sync_rules( $clean );
 		return $clean;
 	}
@@ -58,6 +65,8 @@ class ScraperBlock_Admin {
 		$settings              = $this->rules->get_settings();
 		$logs                  = $this->logger->get_all();
 		$default_bot_list      = $this->rules->get_bot_blocklist();
+		$bot_categories        = $this->rules->get_bot_categories();
+		$allowed_categories    = $this->rules->get_allowed_categories( $settings );
 		require SCRAPERBLOCK_PLUGIN_DIR . 'admin/views/settings-page.php';
 	}
 
@@ -86,7 +95,14 @@ class ScraperBlock_Admin {
 				'saveAction'   => 'scraperblock_save_settings',
 				'saveNonce'    => wp_create_nonce( 'scraperblock_save_settings' ),
 				'resetAction'  => 'scraperblock_reset_settings',
-				'resetNonce'   => wp_create_nonce( 'scraperblock_reset_settings' ),				'i18n'         => array(
+				'resetNonce'   => wp_create_nonce( 'scraperblock_reset_settings' ),
+				'myIp'          => $this->rules->get_client_ip(),
+				'maxAllowedIps' => ScraperBlock_Rules::MAX_ALLOWED_IPS,
+				'i18n'         => array(
+					'ip_added'      => __( 'Your IP was added. Save settings to apply.', 'windcodex-scraperblock' ),
+					'ip_exists'     => __( 'Your IP is already on the list.', 'windcodex-scraperblock' ),
+					'ip_limit'      => __( 'The safe list is full.', 'windcodex-scraperblock' ),
+					'ip_unknown'    => __( 'Could not detect your IP address.', 'windcodex-scraperblock' ),
 					'saving'        => __( 'Saving...', 'windcodex-scraperblock' ),
 					'saved'         => __( 'Settings saved!', 'windcodex-scraperblock' ),
 					'save_error'    => __( 'Unable to save settings. Please try again.', 'windcodex-scraperblock' ),

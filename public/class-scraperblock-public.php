@@ -37,6 +37,9 @@ class ScraperBlock_Public {
 		if ( $this->should_bypass_internal_request( $ua, $ip ) ) {
 			return;
 		}
+		if ( $this->rules->is_ip_allowed( $ip, $settings ) ) {
+			return;
+		}
 
 		if ( $this->rules->is_blocked_user_agent( $ua, $settings ) ) {
 			$this->deny( 'blocked_user_agent', $ip, $ua );

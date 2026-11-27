@@ -3,7 +3,7 @@ Contributors: windcodex
 Tags: bot protection, ai scraper, content protection, web scraper, woocommerce
 Requires at least: 6.9
 Tested up to: 7.0
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -35,6 +35,9 @@ ScraperBlock gives you practical, layered defences against these threats – all
 * **50+ default bot signatures** – Pre-loaded, categorized list of known AI scrapers, content crawlers, and price bots including GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended, ByteSpider (ByteDance), CCBot (Common Crawl), Diffbot, PerplexityBot, and more. Maintained and updated regularly.
 * **Custom user-agent rules** – Add your own bot signatures, one per line. Target bots not in the default list.
 * **Allow AI search bots** – Optionally let AI search and assistant bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, MistralAI-User) read your pages so your store can appear in AI answers, while AI training crawlers stay blocked. Off by default.
+
+* **Allowed bot groups** – Choose which groups of built-in bots may through: SEO tools, regional search engines, social link previews (Facebook, LinkedIn, Slack, Discord), web archives, scripts and headless browsers, and data brokers. AI training crawlers always stay blocked. Nothing is allowed by default, so existing protection is unchanged.
+* **Never block (safe IPs)** – List up to 10 IP addresses that are never blocked or rate limited, with an "Add my IP" button, so you can't lock yourself or your uptime monitor out.
 
 **Blocking Methods**
 * **Runtime user-agent blocking** – Intercepts matching bots at the PHP layer before any content is served. Works on all server types.
@@ -178,6 +181,11 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Changelog ==
 
+= 1.1.0 =
+* Added: "Allowed Bot Groups" setting. Let whole groups of built-in bots through (SEO tools, regional search engines, social link previews, web archives, scripts and headless browsers, data brokers) while AI training crawlers stay blocked. Applies to runtime blocking, robots.txt directives and `.htaccess` rules. Nothing is allowed by default, so existing protection is unchanged.
+* Added: "Never Block (Safe IPs)" setting. Up to 10 IP addresses are never blocked or rate limited, with an "Add my IP" button. Also exempted in `.htaccess` rules when `.htaccess` blocking is on (not effective behind a proxy that hides the visitor IP).
+* No database changes. Existing settings are kept.
+
 = 1.0.4 =
 * Fix: `.htaccess` blocking didn't block any bots. The rules are now combined correctly (with `[OR]`), so matching bots are rejected by Apache before WordPress loads. Existing rules are rewritten automatically the first time an admin page loads after updating.
 * Fix: A custom user agent containing a space could produce an invalid `.htaccess` file. Spaces are now escaped safely.
@@ -211,6 +219,9 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 * Live dashboard count (last 24 hours blocked requests).
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds allowed bot groups (for example let social link previews through) and a never-block safe IP list. Both are off or empty by default, so your current protection does not change. Safe to update.
 
 = 1.0.4 =
 Fixes `.htaccess` blocking, which didn't block any bots, makes custom user agents with spaces safe, and makes Basic Rate Limiting apply to all anonymous visitors. Update recommended.

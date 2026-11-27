@@ -90,6 +90,42 @@ defined( 'ABSPATH' ) || exit;
 					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[allow_ai_search_bots]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['allow_ai_search_bots'] ?? 'no', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
 				</div>
 
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Allowed Bot Groups', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Tick a group to let those built-in bots through. Unticked groups stay blocked. AI training crawlers are always blocked.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body">
+						<div class="gg-cat-list">
+							<?php foreach ( $bot_categories as $scraperblock_cat_key => $scraperblock_cat ) : ?>
+								<label class="gg-cat-item">
+									<input type="checkbox" name="scraperblock_settings[allowed_bot_categories][]" value="<?php echo esc_attr( $scraperblock_cat_key ); ?>" <?php checked( in_array( $scraperblock_cat_key, $allowed_categories, true ) ); ?>>
+									<span class="gg-cat-text">
+										<span class="gg-cat-title"><?php echo esc_html( $scraperblock_cat['label'] ); ?> <span class="gg-cat-count"><?php echo esc_html( sprintf( '(%d)', count( $scraperblock_cat['bots'] ) ) ); ?></span></span>
+										<span class="gg-cat-desc"><?php echo esc_html( $scraperblock_cat['description'] ); ?></span>
+									</span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Never Block (Safe IPs)', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'These IP addresses are never blocked or rate limited. Add your own IP and any uptime monitor so you cannot lock yourself out.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body">
+						<textarea class="gg-input" id="gg-allowed-ips" name="scraperblock_settings[allowed_ips]" rows="3" placeholder="<?php esc_attr_e( 'One IP address per line', 'windcodex-scraperblock' ); ?>"><?php echo esc_textarea( (string) ( $settings['allowed_ips'] ?? '' ) ); ?></textarea>
+						<p class="gg-field-hint">
+							<button type="button" class="button button-secondary" id="gg-add-my-ip"><?php esc_html_e( 'Add my IP', 'windcodex-scraperblock' ); ?></button>
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: %d: maximum number of IPs. */
+									__( 'Up to %d addresses.', 'windcodex-scraperblock' ),
+									ScraperBlock_Rules::MAX_ALLOWED_IPS
+								)
+							);
+							?>
+						</p>
+					</div>
+				</div>
+
 				<div class="gg-form-row gg-rate-limit-row">
 					<div class="gg-row-label"><div class="gg-row-title">Basic Rate Limiting</div><div class="gg-row-hint">Helps reduce aggressive repeated hits.</div></div>
 					<div class="gg-row-body gg-inline-fields">

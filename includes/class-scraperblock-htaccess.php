@@ -45,7 +45,7 @@ class ScraperBlock_Htaccess {
 			return;
 		}
 
-		$block = implode( PHP_EOL, self::build_block_lines( $uas ) );
+		$block = implode( PHP_EOL, self::build_block_lines( $uas, $rules->get_allowed_ips( $settings ) ) );
 
 		$current = file_exists( $path ) ? (string) file_get_contents( $path ) : '';
 		$updated = self::replace_block( $current, $block );
@@ -58,14 +58,24 @@ class ScraperBlock_Htaccess {
 	 * Conditions are joined with [OR] - without it Apache ANDs consecutive
 	 * RewriteCond lines, so a request would have to match every bot at once.
 	 *
-	 * @param string[] $uas User-agent substrings to block.
+	 * Safe IPs are added as negated conditions after the user-agent group, so
+	 * they are ANDed with it and a safe IP is never matched. Behind a proxy
+	 * REMOTE_ADDR is the proxy, so these conditions then have no effect.
+	 *
+	 * @param string[] $uas       User-agent substrings to block.
+	 * @param string[] $safe_ips  IP addresses that must never be blocked.
 	 * @return string[]
 	 */
-	public static function build_block_lines( array $uas ): array {
+	public static function build_block_lines( array $uas, array $safe_ips = array() ): array {
 		$lines = array( self::START, '<IfModule mod_rewrite.c>', 'RewriteEngine On' );
 		$last  = count( $uas ) - 1;
 		foreach ( array_values( $uas ) as $i => $ua ) {
 			$lines[] = 'RewriteCond %{HTTP_USER_AGENT} ' . self::to_pattern( $ua ) . ( $i < $last ? ' [NC,OR]' : ' [NC]' );
+		}
+		foreach ( $safe_ips as $ip ) {
+			if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				$lines[] = 'RewriteCond %{REMOTE_ADDR} !^' . preg_quote( $ip, '/' ) . '$';
+			}
 		}
 		$lines[] = 'RewriteRule .* - [F,L]';
 		$lines[] = '</IfModule>';
