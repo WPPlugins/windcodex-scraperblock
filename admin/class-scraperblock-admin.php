@@ -80,13 +80,14 @@ class ScraperBlock_Admin {
 			'scraperblock-admin',
 			SCRAPERBLOCK_PLUGIN_URL . 'admin/assets/admin.css',
 			array(),
-			SCRAPERBLOCK_VERSION
+			SCRAPERBLOCK_VERSION . '.' . filemtime( SCRAPERBLOCK_PLUGIN_DIR . 'admin/assets/admin.css' )
 		);
+		wp_enqueue_style( 'scraperblock-pro-tab', SCRAPERBLOCK_PLUGIN_URL . 'admin/assets/pro-tab.css', array( 'scraperblock-admin' ), SCRAPERBLOCK_VERSION . '.' . filemtime( SCRAPERBLOCK_PLUGIN_DIR . 'admin/assets/pro-tab.css' ) );
 		wp_enqueue_script(
 			'scraperblock-admin',
 			SCRAPERBLOCK_PLUGIN_URL . 'admin/assets/admin.js',
 			array( 'jquery' ),
-			SCRAPERBLOCK_VERSION,
+			SCRAPERBLOCK_VERSION . '.' . filemtime( SCRAPERBLOCK_PLUGIN_DIR . 'admin/assets/admin.js' ),
 			true
 		);
 		wp_localize_script(
@@ -106,11 +107,11 @@ class ScraperBlock_Admin {
 					'ip_limit'      => __( 'The safe list is full.', 'windcodex-scraperblock' ),
 					'ip_unknown'    => __( 'Could not detect your IP address.', 'windcodex-scraperblock' ),
 					'saving'        => __( 'Saving...', 'windcodex-scraperblock' ),
-					'saved'         => __( 'Settings saved!', 'windcodex-scraperblock' ),
-					'save_error'    => __( 'Unable to save settings. Please try again.', 'windcodex-scraperblock' ),
+					'saved'         => __( 'Settings saved. Your changes are live.', 'windcodex-scraperblock' ),
+					'save_error'    => __( 'Could not save. Please try again.', 'windcodex-scraperblock' ),
 					'reset_confirm' => __( 'Reset all settings to default values?', 'windcodex-scraperblock' ),
-					'reset_done'    => __( 'Settings reset to defaults.', 'windcodex-scraperblock' ),
-					'reset_error'   => __( 'Unable to reset settings. Please try again.', 'windcodex-scraperblock' ),
+					'reset_done'    => __( 'Settings reset. Default values are back.', 'windcodex-scraperblock' ),
+					'reset_error'   => __( 'Could not reset. Please try again.', 'windcodex-scraperblock' ),
 				),
 			)
 		);
@@ -119,7 +120,7 @@ class ScraperBlock_Admin {
 	public function ajax_save_settings(): void {
 		check_ajax_referer( 'scraperblock_save_settings', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-scraperblock' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-scraperblock' ) ) );
 		}
 
 		$raw_input = filter_input( INPUT_POST, 'scraperblock_settings', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
@@ -130,7 +131,7 @@ class ScraperBlock_Admin {
 
 		wp_send_json_success(
 			array(
-				'message' => __( 'Settings saved successfully.', 'windcodex-scraperblock' ),
+				'message' => __( 'Settings saved. Your changes are live.', 'windcodex-scraperblock' ),
 			)
 		);
 	}
@@ -138,7 +139,7 @@ class ScraperBlock_Admin {
 	public function ajax_reset_settings(): void {
 		check_ajax_referer( 'scraperblock_reset_settings', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-scraperblock' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-scraperblock' ) ) );
 		}
 
 		$defaults = ScraperBlock_Rules::get_default_settings();
@@ -147,7 +148,7 @@ class ScraperBlock_Admin {
 
 		wp_send_json_success(
 			array(
-				'message'  => __( 'Settings reset to defaults.', 'windcodex-scraperblock' ),
+				'message'  => __( 'Settings reset. Default values are back.', 'windcodex-scraperblock' ),
 				'settings' => $defaults,
 			)
 		);
@@ -155,7 +156,7 @@ class ScraperBlock_Admin {
 
 	public function clear_logs(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Permission denied.', 'windcodex-scraperblock' ) );
+			wp_die( esc_html__( 'You don\'t have access. Ask a site administrator.', 'windcodex-scraperblock' ) );
 		}
 
 		check_admin_referer( 'scraperblock_clear_logs' );
@@ -166,7 +167,7 @@ class ScraperBlock_Admin {
 
 	public function reset_settings(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Permission denied.', 'windcodex-scraperblock' ) );
+			wp_die( esc_html__( 'You don\'t have access. Ask a site administrator.', 'windcodex-scraperblock' ) );
 		}
 
 		check_admin_referer( 'scraperblock_reset_settings' );

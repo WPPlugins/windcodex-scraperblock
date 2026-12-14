@@ -28,23 +28,58 @@
 		$resetBtn.prop('disabled', isBusy);
 	}
 
+	// Save message card: title, optional second line, close button and time bar. Errors stay until closed.
+	function toastCard( el, prefix, message, type, asHtml ) {
+		if ( ! el ) { return; }
+		clearTimeout( el.toastCardTimer );
+		var state = 'saving' === type ? 'info' : ( 'error' === type || 'reset' === type ? type : 'success' );
+		var base  = prefix + '-toast';
+		el.textContent = '';
+		el.className   = base;
+		if ( ! message ) { return; }
+
+		var add = function ( parent, tag, name, text ) {
+			var node = document.createElement( tag );
+			node.className = base + '-' + name;
+			if ( text ) { node[ asHtml ? 'innerHTML' : 'textContent' ] = text; }
+			parent.appendChild( node );
+			return node;
+		};
+		var title = String( message );
+		var note  = '';
+		var two   = title.match( /^([^<]+?[.!?])\s+([^<]+)$/ );
+		if ( two ) {
+			title = two[ 1 ].replace( /\.$/, '' );
+			note  = two[ 2 ];
+		}
+
+		add( el, 'span', 'icon' ).setAttribute( 'aria-hidden', 'true' );
+		var body = add( el, 'span', 'body' );
+		add( body, 'span', 'title', title );
+		if ( note ) { add( body, 'span', 'note', note ); }
+
+		var hide = function () {
+			clearTimeout( el.toastCardTimer );
+			el.classList.remove( base + '-show' );
+		};
+		if ( 'info' !== state ) {
+			var close = add( el, 'button', 'close' );
+			close.type = 'button';
+			close.setAttribute( 'aria-label', el.getAttribute( 'data-close' ) || 'Close' );
+			close.addEventListener( 'click', hide );
+		}
+		if ( 'success' === state || 'reset' === state ) {
+			add( el, 'span', 'bar' );
+			el.toastCardTimer = setTimeout( hide, 3000 );
+		}
+
+		el.className = base + ' ' + base + '-' + state;
+		void el.offsetHeight;
+		el.classList.add( base + '-show' );
+	}
+
 	function showToast(message, type) {
-		if (!$toast.length) {
-			return;
-		}
-		clearTimeout(toastTimer);
-		var cls = 'gg-toast gg-toast-show ';
-		if (type === 'error') {
-			cls += 'gg-toast-error';
-		} else if (type === 'reset') {
-			cls += 'gg-toast-reset';
-		} else {
-			cls += 'gg-toast-success';
-		}
-		$toast.attr('class', cls).text(message || '');
-		toastTimer = setTimeout(function () {
-			$toast.removeClass('gg-toast-show');
-		}, 2200);
+		toastCard( $toast[ 0 ], 'gg', message, type, false );
 	}
 
 	function applySettingsToForm(settings) {
@@ -147,13 +182,13 @@
 		$.post(cfg.ajaxUrl, $.param(formData))
 			.done(function (response) {
 				if (response && response.success) {
-					showToast((response.data && response.data.message) || i18n.saved || 'Settings saved!', 'success');
+					showToast((response.data && response.data.message) || i18n.saved || 'Settings saved. Your changes are live.', 'success');
 				} else {
-					showToast((response && response.data && response.data.message) || i18n.save_error || 'Unable to save settings. Please try again.', 'error');
+					showToast((response && response.data && response.data.message) || i18n.save_error || 'Could not save. Please try again.', 'error');
 				}
 			})
 			.fail(function () {
-				showToast(i18n.save_error || 'Unable to save settings. Please try again.', 'error');
+				showToast(i18n.save_error || 'Could not save. Please try again.', 'error');
 			})
 			.always(function () {
 				setBusy(false);
@@ -174,12 +209,12 @@
 		}).done(function (response) {
 			if (response && response.success) {
 				applySettingsToForm(response.data && response.data.settings ? response.data.settings : {});
-				showToast((response.data && response.data.message) || i18n.reset_done || 'Settings reset to defaults.', 'reset');
+				showToast((response.data && response.data.message) || i18n.reset_done || 'Settings reset. Default values are back.', 'reset');
 				return;
 			}
-			showToast((response && response.data && response.data.message) || i18n.reset_error || 'Unable to reset settings. Please try again.', 'error');
+			showToast((response && response.data && response.data.message) || i18n.reset_error || 'Could not reset. Please try again.', 'error');
 		}).fail(function () {
-			showToast(i18n.reset_error || 'Unable to reset settings. Please try again.', 'error');
+			showToast(i18n.reset_error || 'Could not reset. Please try again.', 'error');
 		}).always(function () {
 			setBusy(false);
 		});
@@ -242,3 +277,87 @@
 		}
 	} );
 })(jQuery);
+
+/* Save button in the header of every settings card. It stands in for the tab's own Save button:
+ * a click is passed on to it, so saving works as before and still saves the whole tab. */
+( function () {
+	'use strict';
+
+	function init() {
+		var save = document.querySelector( '#gg-save-btn' );
+		var form = save && save.closest( 'form' );
+		if ( ! form ) {
+			return;
+		}
+		var bar = save.closest( '[data-tab-visible]' );
+		var tabs = bar ? bar.getAttribute( 'data-tab-visible' ).split( ',' ) : [];
+		var wanted = '[name^="scraperblock"]';
+		var covered = {};
+		var buttons = [];
+		var active = null;
+
+		Array.prototype.forEach.call( form.querySelectorAll( '.gg-card' ), function ( card ) {
+			var panel = card.closest( '[data-panel]' );
+			var tab = panel ? panel.getAttribute( 'data-panel' ) : '';
+			var head = card.querySelector( '.gg-card-header' );
+			if ( ( bar && tabs.indexOf( tab ) === -1 ) || ! head || ! card.querySelector( wanted ) ) {
+				return;
+			}
+			var actions = head.querySelector( '.gg-card-header-actions' );
+			if ( ! actions ) {
+				actions = document.createElement( 'div' );
+				actions.className = 'gg-card-header-actions';
+				head.appendChild( actions );
+			}
+			var button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'wc-head-save';
+			button.textContent = save.textContent.trim();
+			button.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				event.stopPropagation();
+				if ( save.disabled ) {
+					return;
+				}
+				active = button;
+				save.click();
+			} );
+			actions.insertBefore( button, actions.firstChild );
+			buttons.push( button );
+			covered[ tab ] = true;
+		} );
+
+		// The bottom button is hidden only when every tab it serves now has one in a header.
+		var missed = tabs.some( function ( tab ) {
+			return form.querySelector( '[data-panel="' + tab + '"]' ) && ! covered[ tab ];
+		} );
+		if ( ! buttons.length || missed ) {
+			return;
+		}
+		save.style.setProperty( 'display', 'none', 'important' );
+
+		new MutationObserver( function () {
+			// Only the clicked button shows the saving state.
+			if ( active ) {
+				active.disabled = save.disabled;
+				active.textContent = save.textContent.trim();
+			}
+		} ).observe( save, { attributes: true, childList: true, characterData: true, subtree: true } );
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
+	}
+}() );
+
+/* Links elsewhere on the page that open a tab (the Help menu's "Upgrade to Pro"). */
+jQuery( function ( $ ) {
+	$( '.gg-help-item[data-goto-tab]' ).off( 'click.scraperblock' ).on( 'click.scraperblock', function ( event ) {
+		event.preventDefault();
+		$( '.gg-tab-btn[data-tab="' + $( this ).data( 'goto-tab' ) + '"]' ).trigger( 'click' ).trigger( 'focus' );
+		$( '#gg-help-dropdown' ).attr( 'hidden', '' );
+		$( '#gg-help-btn' ).removeClass( 'is-open' ).attr( 'aria-expanded', 'false' );
+	} );
+} );

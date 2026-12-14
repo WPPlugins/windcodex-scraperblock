@@ -16,26 +16,34 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 		<div class="gg-help-wrap">
 			<button type="button" class="gg-help-btn" id="gg-help-btn" aria-expanded="false" aria-haspopup="true" aria-controls="gg-help-dropdown">
-				<span class="dashicons dashicons-editor-help"></span>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg>
 				<?php esc_html_e( 'Help', 'windcodex-scraperblock' ); ?>
 			</button>
 			<div class="gg-help-dropdown" id="gg-help-dropdown" hidden>
+				<div class="gg-help-head">
+					<strong><?php esc_html_e( 'Need a hand?', 'windcodex-scraperblock' ); ?></strong>
+					<span><?php esc_html_e( 'ScraperBlock help and links', 'windcodex-scraperblock' ); ?></span>
+				</div>
 				<a href="https://docs.windcodex.com/docs/scraperblock" target="_blank" rel="noopener" class="gg-help-item">
-					<span class="gg-help-item-icon dashicons dashicons-media-document"></span>
+					<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg>
 					<?php esc_html_e( 'Documentation', 'windcodex-scraperblock' ); ?>
+					<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 				</a>
 				<a href="https://wordpress.org/support/plugin/windcodex-scraperblock/" target="_blank" rel="noopener" class="gg-help-item">
-					<span class="gg-help-item-icon dashicons dashicons-sos"></span>
+					<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><path d="M15 15l3.35 3.35"/><path d="M9 15l-3.35 3.35"/><path d="M5.65 5.65l3.35 3.35"/><path d="M18.35 5.65l-3.35 3.35"/></svg>
 					<?php esc_html_e( 'Support Forum', 'windcodex-scraperblock' ); ?>
+					<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 				</a>
 				<a href="https://wordpress.org/support/plugin/windcodex-scraperblock/reviews/#new-post" target="_blank" rel="noopener" class="gg-help-item">
-					<span class="gg-help-item-icon dashicons dashicons-star-filled"></span>
+					<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg>
 					<?php esc_html_e( 'Submit a Review', 'windcodex-scraperblock' ); ?>
+					<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 				</a>
-				<a href="https://windcodex.com/product/woocommerce-bot-protection-plugin/" target="_blank" rel="noopener" class="gg-help-item">
-					<span class="gg-help-item-icon dashicons dashicons-awards"></span>
-					<?php esc_html_e( 'Upgrade to Pro', 'windcodex-scraperblock' ); ?>
-				</a>
+				<div class="gg-help-foot">
+					<a href="#gg-pro" data-goto-tab="pro" class="gg-help-item">
+						<?php esc_html_e( 'See PRO features', 'windcodex-scraperblock' ); ?>
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -44,14 +52,37 @@ defined( 'ABSPATH' ) || exit;
 <div class="wrap gg-wrap">
 <?php do_action( 'scraperblock_before_settings' ); ?>
 	<div class="gg-tabs-nav" role="tablist">
-		<button class="gg-tab-btn gg-tab-active" data-tab="general" data-breadcrumb="General" aria-selected="true"><?php esc_html_e( 'General', 'windcodex-scraperblock' ); ?></button>
-		<button class="gg-tab-btn" data-tab="logs" data-breadcrumb="Logs" aria-selected="false"><?php esc_html_e( 'Logs', 'windcodex-scraperblock' ); ?></button>
+		<button class="gg-tab-btn gg-tab-active" data-tab="general" data-breadcrumb="General" aria-selected="true"><span class="dashicons dashicons-admin-appearance"></span><?php esc_html_e( 'General', 'windcodex-scraperblock' ); ?></button>
+		<button class="gg-tab-btn" data-tab="logs" data-breadcrumb="Logs" aria-selected="false"><span class="dashicons dashicons-list-view"></span><?php esc_html_e( 'Logs', 'windcodex-scraperblock' ); ?></button>
+		<button class="gg-tab-btn" data-tab="pro" data-breadcrumb="<?php esc_attr_e( 'PRO Features', 'windcodex-scraperblock' ); ?>"><span class="dashicons dashicons-awards"></span><?php esc_html_e( 'PRO Features', 'windcodex-scraperblock' ); ?></button>
 	</div>
 
 	<form method="post" action="options.php" id="gg-settings-form">
 		<?php settings_fields( 'scraperblock_settings_group' ); ?>
 
 		<div class="gg-tab-panel gg-tab-panel-active" data-panel="general">
+			<?php
+			if ( 'yes' === ( $settings['protection_enabled'] ?? 'yes' ) ) {
+				$scraperblock_bar_lead = __( 'Bot protection is on.', 'windcodex-scraperblock' );
+				if ( 'yes' === ( $settings['enable_rate_limit'] ?? 'yes' ) ) {
+					/* translators: %s: requests per minute */
+					$scraperblock_bar_text = sprintf( esc_html__( 'Visitors sending more than %s requests a minute are rate limited.', 'windcodex-scraperblock' ), '<b>' . esc_html( (string) (int) ( $settings['requests_per_minute'] ?? 60 ) ) . '</b>' );
+				} else {
+					$scraperblock_bar_text = esc_html__( 'Rate limiting is off.', 'windcodex-scraperblock' );
+				}
+			} else {
+				$scraperblock_bar_lead = __( 'Bot protection is switched off.', 'windcodex-scraperblock' );
+				$scraperblock_bar_text = esc_html__( 'Turn on Enable Protection to start blocking scrapers and unwanted bots.', 'windcodex-scraperblock' );
+			}
+			?>
+			<div class="gg-info-bar">
+				<span class="dashicons dashicons-info-outline"></span>
+				<div>
+					<strong><?php echo esc_html( $scraperblock_bar_lead ); ?></strong>
+					<?php echo wp_kses( $scraperblock_bar_text, array( 'b' => array() ) ); ?>
+				</div>
+			</div>
+
 			<div class="gg-card">
 				<div class="gg-card-header">
 					<div>
@@ -178,17 +209,40 @@ defined( 'ABSPATH' ) || exit;
 					<span class="gg-btn-label"><?php esc_html_e( 'Reset to Defaults', 'windcodex-scraperblock' ); ?></span>
 				</button>
 			</div>
-			<div class="gg-toast" id="gg-toast" role="status" aria-live="polite"></div>
+			<div class="gg-toast" id="gg-toast" role="status" aria-live="polite" data-close="<?php esc_attr_e( 'Close', 'windcodex-scraperblock' ); ?>"></div>
 		</div>
 	</form>
 
+	<div class="gg-tab-panel" data-panel="pro">
+		<?php require __DIR__ . '/tab-pro.php'; ?>
+	</div>
+
 	<div class="gg-tab-panel" data-panel="logs">
+		<?php
+		$scraperblock_bar_n = count( (array) $logs );
+		if ( $scraperblock_bar_n ) {
+			/* translators: %s: number of logged requests */
+			$scraperblock_bar_lead = sprintf( _n( '%s blocked request is in the log.', '%s blocked requests are in the log.', $scraperblock_bar_n, 'windcodex-scraperblock' ), number_format_i18n( $scraperblock_bar_n ) );
+			$scraperblock_bar_text = esc_html__( 'The newest entries come first.', 'windcodex-scraperblock' );
+		} else {
+			$scraperblock_bar_lead = __( 'No blocked requests yet.', 'windcodex-scraperblock' );
+			$scraperblock_bar_text = esc_html__( 'They appear here when ScraperBlock blocks one.', 'windcodex-scraperblock' );
+		}
+		?>
+		<div class="gg-info-bar">
+			<span class="dashicons dashicons-info-outline"></span>
+			<div>
+				<strong><?php echo esc_html( $scraperblock_bar_lead ); ?></strong>
+				<?php echo wp_kses( $scraperblock_bar_text, array( 'b' => array() ) ); ?>
+			</div>
+		</div>
+
 		<div class="gg-card">
 			<div class="gg-card-header"><div><div class="gg-card-header-title"><?php esc_html_e( 'Basic Logs (last 50)', 'windcodex-scraperblock' ); ?></div><div class="gg-card-header-sub"><?php esc_html_e( 'Review recent blocked requests for quick verification and tuning.', 'windcodex-scraperblock' ); ?></div></div><div class="gg-card-header-actions"><form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><input type="hidden" name="action" value="scraperblock_clear_logs"><?php wp_nonce_field( 'scraperblock_clear_logs' ); ?><?php submit_button( __( 'Clear Logs', 'windcodex-scraperblock' ), 'secondary gg-btn-outline', 'submit', false ); ?></form></div></div>
 			<div class="gg-row-body">
 				<?php $scraperblock_cleared = filter_input( INPUT_GET, 'cleared', FILTER_SANITIZE_NUMBER_INT ); ?>
 				<?php if ( ! empty( $scraperblock_cleared ) ) : ?>
-					<div class="notice notice-success inline"><p><?php esc_html_e( 'Logs cleared.', 'windcodex-scraperblock' ); ?></p></div>
+					<div class="notice notice-success inline wc-notice"><p><?php esc_html_e( 'Logs cleared.', 'windcodex-scraperblock' ); ?></p></div>
 				<?php endif; ?>
 				<?php if ( empty( $logs ) ) : ?>
 					<p class="gg-empty-logs-msg">No blocked requests yet - your site is clean or protection just started.</p>
@@ -226,11 +280,11 @@ defined( 'ABSPATH' ) || exit;
 								$scraperblock_action_label = ucwords( str_replace( '_', ' ', $scraperblock_action_label ) );
 								?>
 								<tr>
-									<td><?php echo esc_html( $scraperblock_time_label ); ?></td>
+									<td class="gg-td-muted"><?php echo esc_html( $scraperblock_time_label ); ?></td>
 									<td><?php echo esc_html( $scraperblock_ua_label ); ?></td>
 									<td><?php echo esc_html( (string) ( $scraperblock_row['ip'] ?? '' ) ); ?></td>
 									<td><?php echo esc_html( (string) ( $scraperblock_row['uri'] ?? '' ) ); ?></td>
-									<td><?php echo esc_html( $scraperblock_action_label ); ?></td>
+									<td><span class="gg-chip gg-chip-deny"><?php echo esc_html( $scraperblock_action_label ); ?></span></td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>

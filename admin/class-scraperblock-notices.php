@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin notices — Pro upsell banner and review request.
+ * Admin notices — review request.
  *
  * @package ScraperBlock
  */
@@ -30,20 +30,6 @@ class ScraperBlock_Notices {
 		$this->render_review_notice();
 	}
 
-	public function render_pro_notice(): void {
-		?>
-		<div class="gg-pro-notice">
-			<p class="gg-pro-notice-text">
-				🚀 <strong><?php esc_html_e( 'ScraperBlock Pro', 'windcodex-scraperblock' ); ?></strong>
-				<?php esc_html_e( '— Content poisoning, honeypot traps, behavioural detection, real-time threat feed, geo-based blocking, IP allowlists, block scheduling, and advanced analytics.', 'windcodex-scraperblock' ); ?>
-			</p>
-			<a href="https://windcodex.com/product/woocommerce-bot-protection-plugin/" target="_blank" rel="noopener" class="gg-pro-notice-cta">
-				<?php esc_html_e( 'Explore ScraperBlock Pro →', 'windcodex-scraperblock' ); ?>
-			</a>
-		</div>
-		<?php
-	}
-
 	public function render_review_notice(): void {
 		if ( get_option( self::REVIEW_DISMISSED_OPTION, '' ) ) {
 			return;
@@ -68,7 +54,7 @@ class ScraperBlock_Notices {
 		?>
 		<div class="notice notice-info is-dismissible gg-review-notice" id="gg-review-notice">
 			<p class="gg-review-notice-title">
-				<?php esc_html_e( '⭐ Is ScraperBlock protecting your content?', 'windcodex-scraperblock' ); ?>
+				<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg> <?php esc_html_e( 'Is ScraperBlock protecting your content?', 'windcodex-scraperblock' ); ?>
 			</p>
 			<p class="gg-review-notice-body">
 				<?php esc_html_e( "You've been using ScraperBlock for 7 days — we hope it's keeping AI bots and content scrapers away from your site.", 'windcodex-scraperblock' ); ?>
@@ -80,10 +66,10 @@ class ScraperBlock_Notices {
 				   target="_blank" rel="noopener"
 				   class="gg-review-btn gg-review-btn-primary"
 				   data-gg-review-action="reviewed">
-					<?php esc_html_e( '⭐ Leave a Review', 'windcodex-scraperblock' ); ?>
+					<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg> <?php esc_html_e( 'Leave a Review', 'windcodex-scraperblock' ); ?>
 				</a>
 				<button type="button" class="gg-review-btn gg-review-btn-secondary" data-gg-review-action="reviewed">
-					<?php esc_html_e( 'I already did ✓', 'windcodex-scraperblock' ); ?>
+					<?php esc_html_e( 'I already did', 'windcodex-scraperblock' ); ?> <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>
 				</button>
 				<button type="button" class="gg-review-btn gg-review-btn-link" data-gg-review-action="later">
 					<?php esc_html_e( 'Maybe Later', 'windcodex-scraperblock' ); ?>
@@ -99,7 +85,7 @@ class ScraperBlock_Notices {
 		check_ajax_referer( 'scraperblock_dismiss_review', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-scraperblock' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-scraperblock' ) ), 403 );
 		}
 
 		$action = sanitize_key( $_POST['dismiss_action'] ?? 'later' );

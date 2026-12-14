@@ -3,7 +3,7 @@ Contributors: windcodex
 Tags: bot protection, ai scraper, content protection, web scraper, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,9 +12,19 @@ Block AI scrapers, price bots, and content theft from your WordPress & WooCommer
 
 == Description ==
 
+**Stop AI scrapers, price bots and content theft – without slowing down real visitors.**
+
 **WindCodex ScraperBlock** is a free WordPress plugin that blocks AI scrapers, content crawlers, and unwanted bots from harvesting your site. Protect blog posts, product pages, and proprietary content from being fed into AI training datasets – without slowing your site down for real visitors.
 
 Setup takes under two minutes: install, enable the protections you want, save.
+
+= How It Works =
+
+1. Install and activate ScraperBlock.
+2. Go to **Settings > ScraperBlock**.
+3. Enable the protection modules you want (runtime blocking, robots.txt, meta tags, per-page control).
+4. Save settings.
+5. Monitor blocked requests in the Logs panel and Dashboard count widget.
 
 = Why Your Site Needs Bot Protection =
 
@@ -28,7 +38,7 @@ AI crawlers – including GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extende
 
 ScraperBlock gives you practical, layered defences against these threats – all from one settings screen.
 
-= Free Features =
+= What's Included =
 
 **Protection Controls**
 * **Master protection switch** – Enable or disable all ScraperBlock protections with a single toggle.
@@ -55,21 +65,13 @@ ScraperBlock gives you practical, layered defences against these threats – all
 * **Live dashboard count** – Shows a basic count of blocked requests from the last 24 hours. See activity at a glance without leaving wp-admin.
 * **Basic rate limiting** – Limit request frequency from individual IPs to reduce scraper throughput.
 
-= Who Needs ScraperBlock? =
+= Who Uses ScraperBlock =
 
 * **Bloggers and content creators** – Protect original articles and creative work from AI training scrapes.
 * **WooCommerce store owners** – Block competitor price scrapers and AI bots that harvest product prices, descriptions, and stock levels to undercut your pricing or feed your catalog into AI systems.
 * **News and media publishers** – Opt out of AI content aggregation and training dataset inclusion.
 * **Membership and course sites** – Prevent paid content from being scraped by bots that bypass login pages via API or sitemap traversal.
 * **Agencies** – Deploy consistent bot protection across client sites.
-
-= How It Works =
-
-1. Install and activate ScraperBlock.
-2. Go to **Settings > ScraperBlock**.
-3. Enable the protection modules you want (runtime blocking, robots.txt, meta tags, per-page control).
-4. Save settings.
-5. Monitor blocked requests in the Logs panel and Dashboard count widget.
 
 = 🚀 Pro Version =
 
@@ -93,9 +95,44 @@ ScraperBlock Pro adds advanced features for high-traffic sites and serious conte
 * PHP 7.4 or higher
 * Apache is required only for `.htaccess` blocking mode. All other modes work on any server.
 
+= Works With =
+
+* **WordPress 5.8 or newer** with PHP 7.4 or newer
+* **Any server** for runtime, robots.txt and meta tag blocking – Apache is needed only for `.htaccess` blocking
+* **Cloudflare** – runtime and robots.txt/meta modes work independently of it
+* **WooCommerce** – optional, protects your shop pages too
+
+= What It Keeps Safe =
+
+* **Permission-checked settings** – only Administrators can change ScraperBlock settings.
+* **Protected actions** – per-page settings and admin requests are verified with security nonces.
+* **Stays on your server** – no external requests and no tracking.
+
+= Documentation & Support =
+
+* 📖 [ScraperBlock documentation](https://docs.windcodex.com/docs/scraperblock) – setup guides and settings explained
+* 💬 [Support forum](https://wordpress.org/support/plugin/windcodex-scraperblock/) – questions and problems, answered on WordPress.org
+* ⭐ [Leave a review](https://wordpress.org/support/plugin/windcodex-scraperblock/reviews/#new-post) – it helps other store owners find the plugin
+
+= More Plugins by WindCodex =
+
+* **[GeoBlock](https://wordpress.org/plugins/windcodex-geoblock/)** – Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries.
+* **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
+* **[SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)** – Switch to any user or log in as a customer in one click, with no passwords.
+
+Explore everything at [windcodex.com](https://windcodex.com/).
+
 = Privacy =
 
 ScraperBlock stores technical security data (IP address, user-agent string, URL path, block reason, action, and timestamp) in your WordPress database for local monitoring purposes. The free plugin does not require or contact any third-party API. No data is transmitted off your server.
+
+= External Services =
+
+ScraperBlock does not connect to any external service. Bot rules are checked on your own server.
+
+= Bundled Third-Party Code =
+
+None. ScraperBlock does not bundle third-party libraries, fonts or tracking scripts.
 
 == Installation ==
 
@@ -187,6 +224,11 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Changelog ==
 
+= 1.1.2 =
+* Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
+* Improved: Refreshed settings screen: tab icons, a short status summary at the top of each tab, a Save button in each section header and clearer messages.
+* Improved: Tested with WordPress 7.2.
+
 = 1.1.1 =
 * Fix: Bot blocking did not apply to the REST API, so a blocked bot (for example GPTBot) could still read all your posts and pages as JSON from `/wp-json/`. The same rules now apply to REST requests. Signed-in users and application passwords are not affected. New setting "Protect REST API" (on by default).
 * Added: Signatures for older scraping tools: HTTrack, WebCopier, Teleport, Offline Explorer, SiteSucker, libwww-perl, Python-urllib, Java, Apache-HttpClient, Mechanize, Nutch, email harvesters, and the Internet Explorer 5/6 and Mozilla 2/3 browser strings that old scrapers still fake. New allowable groups "Site copiers & offline browsers" and "Outdated browser strings".
@@ -234,6 +276,9 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Upgrade Notice ==
 
+= 1.1.2 =
+Refreshed settings screen and tested with the latest WordPress. No database changes – safe to update.
+
 = 1.1.1 =
 Important fix: blocked bots could still read your content through the REST API (/wp-json/). They are now blocked there too, and older scraping tools and requests with no user agent are blocked as well. Signed-in users are not affected. Update recommended.
 
@@ -254,4 +299,3 @@ Adds inline Pro upsell banner, review request notice, and help button in the set
 
 = 1.0.0 =
 Initial release – no upgrade steps required.
-
