@@ -71,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 
 				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">.htaccess Blocking</div><div class="gg-row-hint">Strong server-level blocking (Apache only). Faster than WordPress-level blocking.</div></div>
+					<div class="gg-row-label"><div class="gg-row-title">.htaccess Blocking</div><div class="gg-row-hint"><?php esc_html_e( 'Strong server-level blocking (Apache only). Recommended if you use a page cache, because cached pages are served before WordPress can check the visitor.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_htaccess_blocking]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_htaccess_blocking'] ?? 'no', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
 				</div>
 
@@ -86,7 +86,17 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 
 				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Allow AI Search Bots', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Let OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User and MistralAI-User read your pages so your store can appear in AI answers. AI training crawlers stay blocked.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Protect REST API', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Apply the bot rules to /wp-json/ too. Without this, a blocked bot can still read your posts and pages as JSON. Signed-in users are not affected.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[protect_rest_api]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['protect_rest_api'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Block Empty User-Agent', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Block requests that send no user agent at all. Browsers always send one; many old scraping tools do not.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[block_empty_user_agent]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['block_empty_user_agent'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Allow AI Search Bots', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Let OAI-SearchBot, ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, DuckAssistBot and MistralAI-User read your pages so your store can appear in AI answers. AI training crawlers stay blocked.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[allow_ai_search_bots]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['allow_ai_search_bots'] ?? 'no', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
 				</div>
 

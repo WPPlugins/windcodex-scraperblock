@@ -41,7 +41,9 @@ class ScraperBlock_Admin {
 		$clean['enable_htaccess_blocking'] = ( $input['enable_htaccess_blocking'] ?? '' ) === 'yes' ? 'yes' : 'no';
 		$clean['enable_meta_noai']         = ( $input['enable_meta_noai'] ?? '' ) === 'yes' ? 'yes' : 'no';
 		$clean['enable_per_page_control']  = ( $input['enable_per_page_control'] ?? '' ) === 'yes' ? 'yes' : 'no';
-		$clean['enable_rate_limit']        = ( $input['enable_rate_limit'] ?? '' ) === 'yes' ? 'yes' : 'no';
+		$clean['protect_rest_api']         = ( $input['protect_rest_api'] ?? '' ) === 'yes' ? 'yes' : 'no';
+		$clean['block_empty_user_agent']   = ( $input['block_empty_user_agent'] ?? '' ) === 'yes' ? 'yes' : 'no';
+		$clean['enable_rate_limit']        =( $input['enable_rate_limit'] ?? '' ) === 'yes' ? 'yes' : 'no';
 		$clean['requests_per_minute']      = max( 1, absint( $input['requests_per_minute'] ?? 60 ) );
 		$clean['custom_user_agents']       = sanitize_textarea_field( (string) ( $input['custom_user_agents'] ?? '' ) );
 		$clean['allow_ai_search_bots']     = ( $input['allow_ai_search_bots'] ?? '' ) === 'yes' ? 'yes' : 'no';

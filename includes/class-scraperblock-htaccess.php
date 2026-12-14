@@ -39,13 +39,15 @@ class ScraperBlock_Htaccess {
 		);
 		$uas   = array_values( array_unique( array_filter( array_map( 'trim', $uas ) ) ) );
 
+		$block_empty = ( $settings['block_empty_user_agent'] ?? 'yes' ) === 'yes';
+
 		// Without any conditions the RewriteRule would block every visitor.
-		if ( empty( $uas ) ) {
+		if ( empty( $uas ) && ! $block_empty ) {
 			self::remove_rules();
 			return;
 		}
 
-		$block = implode( PHP_EOL, self::build_block_lines( $uas, $rules->get_allowed_ips( $settings ) ) );
+		$block = implode( PHP_EOL, self::build_block_lines( $uas, $rules->get_allowed_ips( $settings ), $block_empty ) );
 
 		$current = file_exists( $path ) ? (string) file_get_contents( $path ) : '';
 		$updated = self::replace_block( $current, $block );
@@ -62,15 +64,20 @@ class ScraperBlock_Htaccess {
 	 * they are ANDed with it and a safe IP is never matched. Behind a proxy
 	 * REMOTE_ADDR is the proxy, so these conditions then have no effect.
 	 *
-	 * @param string[] $uas       User-agent substrings to block.
-	 * @param string[] $safe_ips  IP addresses that must never be blocked.
+	 * @param string[] $uas         User-agent substrings to block.
+	 * @param string[] $safe_ips    IP addresses that must never be blocked.
+	 * @param bool     $block_empty Also block requests that send no user agent.
 	 * @return string[]
 	 */
-	public static function build_block_lines( array $uas, array $safe_ips = array() ): array {
-		$lines = array( self::START, '<IfModule mod_rewrite.c>', 'RewriteEngine On' );
-		$last  = count( $uas ) - 1;
-		foreach ( array_values( $uas ) as $i => $ua ) {
-			$lines[] = 'RewriteCond %{HTTP_USER_AGENT} ' . self::to_pattern( $ua ) . ( $i < $last ? ' [NC,OR]' : ' [NC]' );
+	public static function build_block_lines( array $uas, array $safe_ips = array(), bool $block_empty = false ): array {
+		$lines    = array( self::START, '<IfModule mod_rewrite.c>', 'RewriteEngine On' );
+		$patterns = array_map( array( __CLASS__, 'to_pattern' ), array_values( $uas ) );
+		if ( $block_empty ) {
+			$patterns[] = '^$';
+		}
+		$last = count( $patterns ) - 1;
+		foreach ( $patterns as $i => $pattern ) {
+			$lines[] = 'RewriteCond %{HTTP_USER_AGENT} ' . $pattern . ( $i < $last ? ' [NC,OR]' : ' [NC]' );
 		}
 		foreach ( $safe_ips as $ip ) {
 			if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {

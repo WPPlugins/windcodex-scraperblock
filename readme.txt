@@ -2,8 +2,8 @@
 Contributors: windcodex
 Tags: bot protection, ai scraper, content protection, web scraper, woocommerce
 Requires at least: 6.9
-Tested up to: 7.0
-Stable tag: 1.1.0
+Tested up to: 7.2
+Stable tag: 1.1.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -32,11 +32,13 @@ ScraperBlock gives you practical, layered defences against these threats – all
 
 **Protection Controls**
 * **Master protection switch** – Enable or disable all ScraperBlock protections with a single toggle.
-* **50+ default bot signatures** – Pre-loaded, categorized list of known AI scrapers, content crawlers, and price bots including GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended, ByteSpider (ByteDance), CCBot (Common Crawl), Diffbot, PerplexityBot, and more. Maintained and updated regularly.
+* **150+ default bot signatures** – Pre-loaded, categorized list of known AI scrapers, content crawlers, price bots, and older scraping tools including GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended, ByteSpider (ByteDance), CCBot (Common Crawl), Diffbot, PerplexityBot, HTTrack, libwww-perl, and more. Maintained and updated regularly.
+* **REST API protection** – The same bot rules apply to `/wp-json/`, so a blocked bot can't read your posts and pages as JSON. Signed-in users are not affected.
+* **Block empty user-agent** – Blocks requests that send no user agent at all, which browsers never do but many old scraping tools do.
 * **Custom user-agent rules** – Add your own bot signatures, one per line. Target bots not in the default list.
-* **Allow AI search bots** – Optionally let AI search and assistant bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, MistralAI-User) read your pages so your store can appear in AI answers, while AI training crawlers stay blocked. Off by default.
+* **Allow AI search bots** – Optionally let AI search and assistant bots (OAI-SearchBot, ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, DuckAssistBot, MistralAI-User) read your pages so your store can appear in AI answers, while AI training crawlers stay blocked. Off by default.
 
-* **Allowed bot groups** – Choose which groups of built-in bots may through: SEO tools, regional search engines, social link previews (Facebook, LinkedIn, Slack, Discord), web archives, scripts and headless browsers, and data brokers. AI training crawlers always stay blocked. Nothing is allowed by default, so existing protection is unchanged.
+* **Allowed bot groups** – Choose which groups of built-in bots may pass through: SEO tools, regional search engines, social link previews (Facebook, LinkedIn, Slack, Discord), web archives, scripts, libraries and headless browsers, site copiers, outdated browser strings, and data brokers. AI training crawlers always stay blocked. Nothing is allowed by default, so existing protection is unchanged.
 * **Never block (safe IPs)** – List up to 10 IP addresses that are never blocked or rate limited, with an "Add my IP" button, so you can't lock yourself or your uptime monitor out.
 
 **Blocking Methods**
@@ -124,6 +126,10 @@ The default list includes GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extende
 
 No. The default bot list targets AI training and content scraping crawlers only. Google Search bot (Googlebot), Bing bot (bingbot), and other standard search engine crawlers are not in the default list and are not blocked. Your SEO and search indexing are unaffected.
 
+= Some scrapers still get through. Why? =
+
+Runtime blocking works by user agent, so it can't stop a scraper that pretends to be a normal browser. Three things to check: (1) if you use a page cache (WP Rocket, LiteSpeed Cache, W3 Total Cache and similar), cached pages are served before WordPress runs, so turn on **.htaccess Blocking** on Apache servers; (2) keep **Protect REST API** and **Block Empty User-Agent** on; (3) add the scraper's user-agent string under **Custom User-agents** - the **Logs** tab shows the user agent of every blocked request, and your server access log shows the ones that were not blocked. Rate limiting also slows down fast scrapers that fake a browser.
+
 = Does blocking bots in robots.txt actually stop them? =
 
 robots.txt is a voluntary standard – compliant crawlers will respect it, but malicious or poorly configured bots may ignore it. For stronger enforcement, use runtime blocking (PHP layer) or .htaccess blocking (Apache) in addition to robots.txt directives. ScraperBlock lets you enable all three simultaneously.
@@ -181,6 +187,14 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: Bot blocking did not apply to the REST API, so a blocked bot (for example GPTBot) could still read all your posts and pages as JSON from `/wp-json/`. The same rules now apply to REST requests. Signed-in users and application passwords are not affected. New setting "Protect REST API" (on by default).
+* Added: Signatures for older scraping tools: HTTrack, WebCopier, Teleport, Offline Explorer, SiteSucker, libwww-perl, Python-urllib, Java, Apache-HttpClient, Mechanize, Nutch, email harvesters, and the Internet Explorer 5/6 and Mozilla 2/3 browser strings that old scrapers still fake. New allowable groups "Site copiers & offline browsers" and "Outdated browser strings".
+* Added: A second batch of signatures (150+ in total): more AI training crawlers (FacebookBot, Timpibot, PanguBot, img2dataset and others), SEO and backlink crawlers (Screaming Frog, SEOkicks, SISTRIX, Rogerbot and others), regional search crawlers (SeznamBot, coccocbot), data-collection and media-monitoring crawlers, more site copiers and scraping libraries.
+* Added: Anthropic's Claude-User and Claude-SearchBot and DuckDuckGo's DuckAssistBot are blocked, and are covered by the "Allow AI Search Bots" switch together with the other AI search and assistant bots.
+* Added: "Block Empty User-Agent" setting (on by default). Requests with no user agent are blocked, including in `.htaccess` rules. Signed-in users are exempt. Turn it off if one of your own tools sends no user agent, or add its IP under Never Block.
+* Improved: The `.htaccess` Blocking hint now explains that it is the setting to use with a page cache.
+
 = 1.1.0 =
 * Added: "Allowed Bot Groups" setting. Let whole groups of built-in bots through (SEO tools, regional search engines, social link previews, web archives, scripts and headless browsers, data brokers) while AI training crawlers stay blocked. Applies to runtime blocking, robots.txt directives and `.htaccess` rules. Nothing is allowed by default, so existing protection is unchanged.
 * Added: "Never Block (Safe IPs)" setting. Up to 10 IP addresses are never blocked or rate limited, with an "Add my IP" button. Also exempted in `.htaccess` rules when `.htaccess` blocking is on (not effective behind a proxy that hides the visitor IP).
@@ -220,6 +234,9 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Upgrade Notice ==
 
+= 1.1.1 =
+Important fix: blocked bots could still read your content through the REST API (/wp-json/). They are now blocked there too, and older scraping tools and requests with no user agent are blocked as well. Signed-in users are not affected. Update recommended.
+
 = 1.1.0 =
 Adds allowed bot groups (for example let social link previews through) and a never-block safe IP list. Both are off or empty by default, so your current protection does not change. Safe to update.
 
@@ -237,3 +254,4 @@ Adds inline Pro upsell banner, review request notice, and help button in the set
 
 = 1.0.0 =
 Initial release – no upgrade steps required.
+

@@ -41,7 +41,12 @@ class ScraperBlock_Public {
 			return;
 		}
 
-		if ( $this->rules->is_blocked_user_agent( $ua, $settings ) ) {
+		$blocked_agent = $this->rules->is_blocked_user_agent( $ua, $settings );
+		if ( $blocked_agent && '' === trim( $ua ) && is_user_logged_in() ) {
+			// A signed-in user with no user agent is an integration, not a scraper.
+			$blocked_agent = false;
+		}
+		if ( $blocked_agent ) {
 			$this->deny( 'blocked_user_agent', $ip, $ua );
 		}
 
@@ -50,6 +55,55 @@ class ScraperBlock_Public {
 		if ( ! is_user_logged_in() && ! $this->limiter->allow_request( $ip, $ua, $settings ) ) {
 			$this->deny( 'rate_limit', $ip, $ua, 429 );
 		}
+	}
+
+	/**
+	 * Apply the user-agent rules to REST API requests.
+	 *
+	 * The REST API never fires template_redirect, so without this a blocked bot
+	 * could read every post and page as JSON from /wp-json/. Signed-in users
+	 * (including application passwords) are not affected.
+	 *
+	 * @param mixed            $result  Response so far; null to let the request continue.
+	 * @param WP_REST_Server   $server  REST server.
+	 * @param WP_REST_Request  $request Current request.
+	 * @return mixed
+	 */
+	public function maybe_block_rest_request( $result, $server = null, $request = null ) {
+		if ( null !== $result || is_user_logged_in() ) {
+			return $result;
+		}
+
+		$settings = $this->rules->get_settings();
+		if ( ( $settings['protection_enabled'] ?? 'yes' ) !== 'yes' || ( $settings['protect_rest_api'] ?? 'yes' ) !== 'yes' ) {
+			return $result;
+		}
+
+		$ua = sanitize_text_field( wp_unslash( (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ) );
+		$ip = $this->rules->get_client_ip();
+		if ( $this->should_bypass_internal_request( $ua, $ip ) || $this->rules->is_ip_allowed( $ip, $settings ) ) {
+			return $result;
+		}
+
+		if ( ! $this->rules->is_blocked_user_agent( $ua, $settings ) ) {
+			return $result;
+		}
+
+		$this->logger->add(
+			array(
+				'ip'     => $ip,
+				'ua'     => $ua,
+				'uri'    => sanitize_text_field( wp_unslash( (string) ( $_SERVER['REQUEST_URI'] ?? '' ) ) ),
+				'reason' => 'blocked_user_agent',
+				'action' => 'deny_403',
+			)
+		);
+
+		return new WP_Error(
+			'scraperblock_forbidden',
+			__( '403 Forbidden: Request blocked by ScraperBlock.', 'windcodex-scraperblock' ),
+			array( 'status' => 403 )
+		);
 	}
 
 	public function output_meta_tags(): void {

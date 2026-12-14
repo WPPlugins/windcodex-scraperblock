@@ -49,6 +49,7 @@ class ScraperBlock_Loader {
 		$this->add_action( 'wp_ajax_scraperblock_dismiss_review',       $notices, 'ajax_dismiss' );
 
 		$this->add_action( 'template_redirect', $public, 'maybe_block_request', 0 );
+		$this->add_filter( 'rest_pre_dispatch', $public, 'maybe_block_rest_request', 0, 3 );
 		$this->add_action( 'wp_head', $public, 'output_meta_tags', 1 );
 		$this->add_filter( 'robots_txt', $public, 'filter_robots_txt', 10, 2 );
 	}

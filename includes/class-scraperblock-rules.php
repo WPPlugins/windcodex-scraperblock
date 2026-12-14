@@ -21,6 +21,8 @@ class ScraperBlock_Rules {
 			'enable_rate_limit'         => 'yes',
 			'requests_per_minute'       => 60,
 			'custom_user_agents'        => '',
+			'protect_rest_api'          => 'yes',
+			'block_empty_user_agent'    => 'yes',
 			'allow_ai_search_bots'      => 'no',
 			'allowed_bot_categories'    => array(),
 			'allowed_ips'               => '',
@@ -68,7 +70,7 @@ class ScraperBlock_Rules {
 	 * AI search and assistant bots. They fetch pages to answer users (and cite
 	 * the store) rather than to train models, so they can be allowed separately.
 	 */
-	public const AI_SEARCH_BOTS = array( 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'MistralAI-User' );
+	public const AI_SEARCH_BOTS = array( 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'MistralAI-User', 'Claude-User', 'Claude-SearchBot', 'DuckAssistBot' );
 
 	public function get_settings(): array {
 		return array_merge(
@@ -92,6 +94,22 @@ class ScraperBlock_Rules {
 			'archive.org_bot', 'Slackbot-LinkExpanding', 'Discordbot', 'LinkedInBot', 'Qwantify',
 			'cohere-ai', 'cohere-training-data-crawler', 'MeltwaterNews', 'Meltwater',
 			'DomainStatsBot', 'WellKnownBot', 'Neevabot', 'MistralAI-User',
+			// Scripting libraries and older command-line / crawler frameworks.
+			'libwww-perl', 'lwp-request', 'Python-urllib', 'python-httpx', 'aiohttp', 'Java/',
+			'Apache-HttpClient', 'Apache-HttpAsyncClient', 'Jakarta Commons-HttpClient', 'Mechanize',
+			'Nutch', 'heritrix', 'GuzzleHttp', 'node-fetch', 'axios/', 'PycURL', 'libcurl', 'jsoup',
+			'colly', 'HTTPie', 'CasperJS', 'SlimerJS',
+			// Site copiers and offline browsers.
+			'HTTrack', 'WebCopier', 'WebZIP', 'Teleport', 'Offline Explorer', 'SiteSucker',
+			'WebStripper', 'WebReaper', 'Cyotek', 'SiteSnagger', 'WebAuto', 'BackStreet',
+			// Email and data harvesters.
+			'EmailCollector', 'EmailSiphon', 'EmailWolf', 'ExtractorPro', 'CherryPicker',
+			// More scrapers, AI training crawlers and tools.
+			'FacebookBot', 'Timpibot', 'PanguBot', 'ICC-Crawler', 'img2dataset', 'Kangaroo Bot', 'ChatGLM-Spider', 'Webzio-Extended', 'iaskspider', 'VelenPublicWebCrawler', 'Brightbot', 'Crawlspace', 'Ai2Bot-Dolma', 'Claude-User', 'Claude-SearchBot', 'DuckAssistBot',
+			'Screaming Frog', 'SEOkicks', 'SISTRIX', 'serpstatbot', 'Rogerbot', 'Barkrowler', 'LinkpadBot', 'SearchmetricsBot', 'BacklinkCrawler', 'Dataprovider', 'SeznamBot', 'coccocbot', 'AspiegelBot', 'Mail.RU_Bot',
+			'Typhoeus', 'Faraday', 'RestSharp', 'Mojolicious', 'newspaper/', 'NetAnts', 'NetZIP', 'WebWhacker', 'Xaldon', 'Mass Downloader', 'Net Vampire', 'MIDown', 'Web Image Collector', 'PageNest', 'BlackWidow', 'Mediatoolkitbot', 'Spinn3r', 'PiplBot', 'BrandVerity', 'SurveyBot', 'Grapeshot', 'MauiBot', 'Awario',
+			// Browser strings that no real visitor sends any more but old scrapers still fake.
+			'MSIE 5.', 'MSIE 6.', 'Mozilla/3.0', 'Mozilla/2.0',
 		);
 	}
 
@@ -108,12 +126,12 @@ class ScraperBlock_Rules {
 			'seo_tools'       => array(
 				'label'       => __( 'SEO & marketing tools', 'windcodex-scraperblock' ),
 				'description' => __( 'Backlink and keyword crawlers such as SemrushBot and AhrefsBot.', 'windcodex-scraperblock' ),
-				'bots'        => array( 'SemrushBot', 'AhrefsBot', 'MJ12bot', 'DotBot', 'BLEXBot', 'MegaIndex', 'DataForSeoBot', 'DomainStatsBot' ),
+				'bots'        => array( 'SemrushBot', 'AhrefsBot', 'MJ12bot', 'DotBot', 'BLEXBot', 'MegaIndex', 'DataForSeoBot', 'DomainStatsBot', 'Screaming Frog', 'SEOkicks', 'SISTRIX', 'serpstatbot', 'Rogerbot', 'Barkrowler', 'LinkpadBot', 'SearchmetricsBot', 'BacklinkCrawler', 'Dataprovider' ),
 			),
 			'search_engines'  => array(
 				'label'       => __( 'Regional search engines', 'windcodex-scraperblock' ),
 				'description' => __( 'Yandex, Baidu, Sogou, Qwant and similar search engine crawlers.', 'windcodex-scraperblock' ),
-				'bots'        => array( 'YandexBot', 'Baiduspider', 'Sogou', 'PetalBot', 'PetalSearchBot', 'Seekport', 'Exabot', 'Qwantify', 'Neevabot' ),
+				'bots'        => array( 'YandexBot', 'Baiduspider', 'Sogou', 'PetalBot', 'PetalSearchBot', 'Seekport', 'Exabot', 'Qwantify', 'Neevabot', 'SeznamBot', 'coccocbot', 'AspiegelBot', 'Mail.RU_Bot' ),
 			),
 			'social_previews' => array(
 				'label'       => __( 'Social link previews', 'windcodex-scraperblock' ),
@@ -126,14 +144,31 @@ class ScraperBlock_Rules {
 				'bots'        => array( 'ia_archiver', 'archive.org_bot' ),
 			),
 			'http_clients'    => array(
-				'label'       => __( 'Scripts & headless browsers', 'windcodex-scraperblock' ),
-				'description' => __( 'curl, Wget, Python requests, Go, Scrapy and headless browsers. Allow only if you run your own scripts or monitors.', 'windcodex-scraperblock' ),
-				'bots'        => array( 'Scrapy', 'python-requests', 'Go-http-client', 'curl/', 'Wget/', 'HeadlessChrome', 'PhantomJS', 'Puppeteer' ),
+				'label'       => __( 'Scripts, libraries & headless browsers', 'windcodex-scraperblock' ),
+				'description' => __( 'curl, Wget, Python, Perl, Java and Go HTTP libraries, Scrapy and headless browsers. Allow only if you run your own scripts or monitors.', 'windcodex-scraperblock' ),
+				'bots'        => array(
+					'Scrapy', 'python-requests', 'Go-http-client', 'curl/', 'Wget/', 'HeadlessChrome', 'PhantomJS', 'Puppeteer',
+					'libwww-perl', 'lwp-request', 'Python-urllib', 'python-httpx', 'aiohttp', 'Java/',
+					'Apache-HttpClient', 'Apache-HttpAsyncClient', 'Jakarta Commons-HttpClient', 'Mechanize',
+					'Nutch', 'heritrix', 'GuzzleHttp', 'node-fetch', 'axios/', 'PycURL', 'libcurl', 'jsoup',
+					'colly', 'HTTPie', 'CasperJS', 'SlimerJS',
+					'Typhoeus', 'Faraday', 'RestSharp', 'Mojolicious', 'newspaper/',
+				),
+			),
+			'site_copiers'    => array(
+				'label'       => __( 'Site copiers & offline browsers', 'windcodex-scraperblock' ),
+				'description' => __( 'HTTrack, WebCopier, Teleport, Offline Explorer, SiteSucker and similar tools that download a whole site.', 'windcodex-scraperblock' ),
+				'bots'        => array( 'HTTrack', 'WebCopier', 'WebZIP', 'Teleport', 'Offline Explorer', 'SiteSucker', 'WebStripper', 'WebReaper', 'Cyotek', 'SiteSnagger', 'WebAuto', 'BackStreet', 'NetAnts', 'NetZIP', 'WebWhacker', 'Xaldon', 'Mass Downloader', 'Net Vampire', 'MIDown', 'Web Image Collector', 'PageNest', 'BlackWidow' ),
+			),
+			'legacy_agents'   => array(
+				'label'       => __( 'Outdated browser strings', 'windcodex-scraperblock' ),
+				'description' => __( 'Internet Explorer 5 and 6 and Mozilla 2 and 3 identifiers. No real visitor uses these today, but old scrapers still pretend to.', 'windcodex-scraperblock' ),
+				'bots'        => array( 'MSIE 5.', 'MSIE 6.', 'Mozilla/3.0', 'Mozilla/2.0' ),
 			),
 			'data_brokers'    => array(
 				'label'       => __( 'Data brokers & monitoring', 'windcodex-scraperblock' ),
-				'description' => __( 'Lead-data, media monitoring and plagiarism-checker crawlers.', 'windcodex-scraperblock' ),
-				'bots'        => array( 'omgili', 'ZoominfoBot', 'TurnitinBot', 'MeltwaterNews', 'Meltwater', 'WellKnownBot' ),
+				'description' => __( 'Lead-data, email harvesting, media monitoring and plagiarism-checker crawlers.', 'windcodex-scraperblock' ),
+				'bots'        => array( 'omgili', 'ZoominfoBot', 'TurnitinBot', 'MeltwaterNews', 'Meltwater', 'WellKnownBot', 'EmailCollector', 'EmailSiphon', 'EmailWolf', 'ExtractorPro', 'CherryPicker', 'Mediatoolkitbot', 'Spinn3r', 'PiplBot', 'BrandVerity', 'SurveyBot', 'Grapeshot', 'MauiBot', 'Awario' ),
 			),
 		);
 	}
@@ -198,7 +233,8 @@ class ScraperBlock_Rules {
 	public function is_blocked_user_agent( string $ua, array $settings ): bool {
 		$ua = trim( $ua );
 		if ( '' === $ua ) {
-			return false;
+			// Browsers always send a user agent. Old scrapers often send none.
+			return ( $settings['block_empty_user_agent'] ?? 'yes' ) === 'yes';
 		}
 
 		$blocklist = array_merge( $this->get_active_blocklist( $settings ), $this->get_custom_user_agents( $settings ) );
