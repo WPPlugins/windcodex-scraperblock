@@ -1,14 +1,14 @@
 === WindCodex ScraperBlock – Block AI Scrapers & Bots from WordPress & WooCommerce ===
 Contributors: windcodex
-Tags: bot protection, ai scraper, content protection, web scraper, woocommerce
-Requires at least: 6.9
+Tags: ai scraper, bot protection, block ai bots, content protection, robots.txt
+Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Block AI scrapers, price bots, and content theft from your WordPress & WooCommerce site. robots.txt controls, noai meta tags, rate limiting. Free.
+Block AI scrapers and bots on WordPress and WooCommerce: bot list, robots.txt rules, noai tags and rate limiting. Free, no external service.
 
 == Description ==
 
@@ -75,29 +75,31 @@ ScraperBlock gives you practical, layered defences against these threats – all
 
 = 🚀 Pro Version =
 
-Need content poisoning, honeypot traps, behavioural detection, real-time threat feed, geo-based blocking, IP allowlists, block scheduling, and advanced analytics?
+Need a content preview gate, bulk-access detection, content poisoning, honeypot traps, behavioural detection, real-time threat feed, geo-based blocking, IP allowlists, block scheduling, and advanced analytics?
 [ScraperBlock Pro is available at windcodex.com](https://windcodex.com/product/woocommerce-bot-protection-plugin/)
 
 ScraperBlock Pro adds advanced features for high-traffic sites and serious content protection:
 
+* **Content preview gate** – Guests read the start of a post and log in for the rest.
+* **Bulk-access detection** – Block visitors who open far more pages than a person would.
 * **Content poisoning** – Serve subtly corrupted content to detected scrapers, degrading the value of stolen data.
 * **Honeypot traps** – Invisible links that only bots follow – automatically flag and block crawlers.
 * **Behavioural detection** – Identify bots by traffic pattern, not just user-agent string.
-* **Real-time threat feed** – Cloud-updated block list with new bot signatures pushed automatically.
+* **Real-time threat feed** – See the latest blocked requests on your site as they happen.
 * **Geo-based blocking** – Block all traffic from specific countries at the application layer.
 * **IP allowlists & blocklists** – Block individual IP addresses and CIDR ranges in addition to user-agents.
 * **Block scheduling** – Define time windows when protection is active or relaxed.
-* **Advanced analytics** – Full traffic breakdown by bot, country, URL, and time range with CSV export.
+* **Advanced analytics** – Blocked requests by reason, country and IP, with 7, 30 and 90 day trends and CSV export.
 
 = Requirements =
 
-* WordPress 5.8 or higher
+* WordPress 6.0 or higher
 * PHP 7.4 or higher
 * Apache is required only for `.htaccess` blocking mode. All other modes work on any server.
 
 = Works With =
 
-* **WordPress 5.8 or newer** with PHP 7.4 or newer
+* **WordPress 6.0 or newer** with PHP 7.4 or newer
 * **Any server** for runtime, robots.txt and meta tag blocking – Apache is needed only for `.htaccess` blocking
 * **Cloudflare** – runtime and robots.txt/meta modes work independently of it
 * **WooCommerce** – optional, protects your shop pages too
@@ -116,6 +118,7 @@ ScraperBlock Pro adds advanced features for high-traffic sites and serious conte
 
 = More Plugins by WindCodex =
 
+* **[AI Agent Control](https://wordpress.org/plugins/windcodex-ai-agent-control/)** – Control what Claude, ChatGPT and other AI apps can do on your site: per-tool permissions, activity log and a kill switch.
 * **[GeoBlock](https://wordpress.org/plugins/windcodex-geoblock/)** – Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries.
 * **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
 * **[SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)** – Switch to any user or log in as a customer in one click, with no passwords.
@@ -217,12 +220,21 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 
 == Screenshots ==
 
-1. **Settings page** – Master switch, protection modules, and custom user-agent editor.
-2. **Default bot list** – Pre-loaded list of 50+ known AI scrapers with toggle controls.
-3. **Block logs panel** – Last 50 blocked events with IP, user-agent, URL, and reason.
+1. **General tab** – Master switch, protection modules and the signals sent to crawlers.
+2. **Bots tab** – AI search bot switch, allowed bot groups, custom user-agents and the default bot list.
+3. **Block logs** – Last 50 blocked requests with time, bot, IP address, URL and action.
 4. **Per-page protection control** – Meta box in the post and page editor for individual page overrides.
 
 == Changelog ==
+
+= 1.1.3 =
+* New: Spanish, French, German, Italian, Dutch and Brazilian Portuguese translations.
+* Security: A visitor could fake their IP address with request headers to get past rate limiting or pose as a safe IP. Forwarding headers are now trusted only from Cloudflare, a local proxy or an address listed under the new "Trusted Proxies" setting. If your site uses another CDN or load balancer, add its addresses there.
+* Fix: Rate limiting now counts per IP address, so changing the user agent no longer resets the count.
+* New: a first-order offer box (20% off with code WELCOME20) at the top of the PRO tab.
+* Improved: Settings are grouped into General, Bots, Access & Limits and Logs tabs, with matching field widths and translatable labels.
+* Fix: Times in the log no longer shift by your site's timezone offset.
+* Changed: Lowered the minimum requirement to WordPress 6.0 so more sites can install it.
 
 = 1.1.2 =
 * Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
@@ -275,6 +287,9 @@ ScraperBlock is a lightweight plugin. User-agent matching is a string comparison
 * Live dashboard count (last 24 hours blocked requests).
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Security fix: visitors could fake their IP to skip rate limiting. Using a CDN other than Cloudflare? Add it under Trusted Proxies. Adds six translations. No database changes – safe to update.
 
 = 1.1.2 =
 Refreshed settings screen and tested with the latest WordPress. No database changes – safe to update.

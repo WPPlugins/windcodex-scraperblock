@@ -2042,7 +2042,7 @@
 .gg-trend-bar span {
 	display: block;
 	height: 100%;
-	background: #1f4b7a;
+	background: var(--gg-accent);
 }
 
 .gg-feed-list {
@@ -2133,48 +2133,23 @@
 	}
 }
 
-.gg-tab-panel[data-panel="general"] .gg-inline-fields .gg-rate-limit-input.gg-input-sm {
+/* Field widths: one width for full fields, one for numbers. */
+.gg-tab-panel .gg-row-body textarea.gg-input,
+.gg-tab-panel .gg-row-body .gg-cat-list,
+.gg-tab-panel .gg-custom-ua-row .gg-botlist-showcase {
+	width: 100%;
+	max-width: 520px !important;
+}
+
+.gg-tab-panel .gg-row-body input[type="number"].gg-rate-limit-input {
 	width: 120px !important;
-	min-width: 120px !important;
 	max-width: 120px !important;
-	flex: 0 0 120px !important;
+	flex: 0 0 120px;
 }
 
-.gg-tab-panel[data-panel="general"] .gg-rate-limit-row .gg-row-body.gg-inline-fields {
-	max-width: 740px;
-}
-
-.gg-tab-panel[data-panel="general"] .gg-rate-limit-row .gg-field-hint {
+.gg-tab-panel .gg-rate-limit-row .gg-field-hint {
 	flex-basis: 100%;
 	margin-top: 8px;
-	margin-left: 0;
-}
-
-/* Custom User-agents width like compact panel (textarea + list card) */
-.gg-tab-panel[data-panel="general"] .gg-custom-ua-row .gg-row-body {
-	max-width: 640px;
-}
-
-.gg-tab-panel[data-panel="general"] .gg-custom-ua-row textarea.gg-input {
-	max-width: 640px;
-}
-
-.gg-tab-panel[data-panel="general"] .gg-custom-ua-row .gg-botlist-showcase {
-	max-width: 640px;
-}
-
-@media (max-width: 960px) {
-	.gg-tab-panel[data-panel="general"] .gg-rate-limit-row .gg-field-hint {
-		flex-basis: 100%;
-		margin-left: 0;
-		margin-top: 8px;
-	}
-
-	.gg-tab-panel[data-panel="general"] .gg-custom-ua-row .gg-row-body,
-	.gg-tab-panel[data-panel="general"] .gg-custom-ua-row textarea.gg-input,
-	.gg-tab-panel[data-panel="general"] .gg-custom-ua-row .gg-botlist-showcase {
-		max-width: 100%;
-	}
 }
 
 /* Default bot list showcase (Option 1 + Option 2 preview) */

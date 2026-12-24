@@ -16,6 +16,7 @@ $scraperblock_promo_cases = array(
 	array( __( 'Attacks come from one country or network', 'windcodex-scraperblock' ), __( 'Block by bot name only', 'windcodex-scraperblock' ), __( 'Block countries, IPs and ranges', 'windcodex-scraperblock' ) ),
 	array( __( 'You need to show what was blocked', 'windcodex-scraperblock' ), __( 'The last 50 log entries', 'windcodex-scraperblock' ), __( 'Full history with CSV export', 'windcodex-scraperblock' ) ),
 	array( __( 'Price bots hit your shop pages', 'windcodex-scraperblock' ), __( 'One rate limit for every page', 'windcodex-scraperblock' ), __( 'A stricter limit for catalog pages', 'windcodex-scraperblock' ) ),
+	array( __( 'A scraper copies your articles page by page', 'windcodex-scraperblock' ), __( 'It reads the full text', 'windcodex-scraperblock' ), __( 'Guests get a preview, and bulk readers are blocked', 'windcodex-scraperblock' ) ),
 );
 
 // Group => feature => whether Free has it too. Pro has all of them.
@@ -26,6 +27,10 @@ $scraperblock_promo_compare = array(
 		__( 'Honeypot traps and decoy content', 'windcodex-scraperblock' ) => false,
 		__( 'Country, IP and range blocking', 'windcodex-scraperblock' ) => false,
 		__( 'Block scheduling', 'windcodex-scraperblock' ) => false,
+		__( 'Bulk-access detection', 'windcodex-scraperblock' ) => false,
+	),
+	__( 'Content', 'windcodex-scraperblock' ) => array(
+		__( 'Preview for guests, full text after login', 'windcodex-scraperblock' ) => false,
 	),
 	__( 'Store', 'windcodex-scraperblock' ) => array(
 		__( 'Basic rate limiting', 'windcodex-scraperblock' ) => true,
@@ -33,7 +38,7 @@ $scraperblock_promo_compare = array(
 	),
 	__( 'Reports', 'windcodex-scraperblock' ) => array(
 		__( 'Last 50 blocked requests', 'windcodex-scraperblock' ) => true,
-		__( 'Full log, charts and CSV export', 'windcodex-scraperblock' ) => false,
+		__( 'Full log, 90-day charts and CSV export', 'windcodex-scraperblock' ) => false,
 		__( 'Email alerts', 'windcodex-scraperblock' ) => false,
 	),
 );
@@ -50,11 +55,27 @@ $scraperblock_promo_no  = '<span aria-hidden="true">&ndash;</span><span class="s
 ?>
 <div class="gg-pro">
 
+	<div class="gg-pro-card gg-pro-offer">
+		<span class="gg-pro-offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+		<div class="gg-pro-offer-body">
+			<span class="gg-pro-eyebrow"><?php esc_html_e( 'New customer offer', 'windcodex-scraperblock' ); ?></span>
+			<h4><?php esc_html_e( 'Take 20% off your first order', 'windcodex-scraperblock' ); ?></h4>
+			<p><?php esc_html_e( 'Enter the code at checkout. One use for each customer. Not valid on sale items.', 'windcodex-scraperblock' ); ?></p>
+		</div>
+		<div class="gg-pro-offer-side">
+			<div class="gg-pro-offer-code">
+				<input type="text" id="gg-offer-code" readonly value="WELCOME20" aria-label="<?php esc_attr_e( 'Coupon code', 'windcodex-scraperblock' ); ?>">
+				<button type="button" data-gg-offer-copy="#gg-offer-code" data-gg-offer-copied="<?php esc_attr_e( 'Copied', 'windcodex-scraperblock' ); ?>"><?php esc_html_e( 'Copy code', 'windcodex-scraperblock' ); ?></button>
+			</div>
+			<a class="gg-pro-btn" href="<?php echo esc_url( $scraperblock_promo_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $scraperblock_promo_cta ); ?></a>
+		</div>
+	</div>
+
 	<div class="gg-pro-card gg-pro-hero">
 		<div class="gg-pro-hero-text">
 			<span class="gg-pro-eyebrow"><?php esc_html_e( 'ScraperBlock PRO', 'windcodex-scraperblock' ); ?></span>
 			<h3><?php esc_html_e( 'Stop the bots that slip through', 'windcodex-scraperblock' ); ?></h3>
-			<p class="gg-pro-muted gg-pro-lead"><?php esc_html_e( 'Add traps, country and IP blocking and full reports to the protection you already have.', 'windcodex-scraperblock' ); ?></p>
+			<p class="gg-pro-muted gg-pro-lead"><?php esc_html_e( 'Add a content preview gate, bulk-access detection, traps and full reports to the protection you already have.', 'windcodex-scraperblock' ); ?></p>
 			<p class="gg-pro-actions">
 				<a class="gg-pro-btn" href="<?php echo esc_url( $scraperblock_promo_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $scraperblock_promo_cta ); ?></a>
 				<a class="gg-pro-btn-light" href="#gg-pro-compare"><?php esc_html_e( 'See what\'s included', 'windcodex-scraperblock' ); ?></a>
@@ -119,6 +140,18 @@ $scraperblock_promo_no  = '<span aria-hidden="true">&ndash;</span><span class="s
 	</div>
 	<div class="gg-pro-grid">
 		<div class="gg-pro-card gg-pro-box">
+			<div class="gg-pro-head"><span class="gg-pro-sq"><span class="dashicons dashicons-lock" aria-hidden="true"></span></span><?php esc_html_e( 'Content preview gate', 'windcodex-scraperblock' ); ?></div>
+			<p class="gg-pro-muted"><?php esc_html_e( 'Guests read the start of a post, then log in for the rest. The rest is never sent to them.', 'windcodex-scraperblock' ); ?></p>
+			<div class="gg-pro-line"><span><?php esc_html_e( 'Guest', 'windcodex-scraperblock' ); ?></span><span class="gg-pro-tag gg-pro-bad"><?php esc_html_e( 'Preview', 'windcodex-scraperblock' ); ?></span></div>
+			<div class="gg-pro-line"><span><?php esc_html_e( 'Signed-in member', 'windcodex-scraperblock' ); ?></span><span class="gg-pro-tag gg-pro-good"><?php esc_html_e( 'Full post', 'windcodex-scraperblock' ); ?></span></div>
+		</div>
+		<div class="gg-pro-card gg-pro-box">
+			<div class="gg-pro-head"><span class="gg-pro-sq"><span class="dashicons dashicons-performance" aria-hidden="true"></span></span><?php esc_html_e( 'Bulk-access detection', 'windcodex-scraperblock' ); ?></div>
+			<p class="gg-pro-muted"><?php esc_html_e( 'Blocks a visitor who opens far more different pages than a person would.', 'windcodex-scraperblock' ); ?></p>
+			<div class="gg-pro-line"><span><?php esc_html_e( 'Normal reading', 'windcodex-scraperblock' ); ?></span><span class="gg-pro-tag gg-pro-good"><?php esc_html_e( 'Allowed', 'windcodex-scraperblock' ); ?></span></div>
+			<div class="gg-pro-line"><span><?php esc_html_e( 'Hundreds of pages in minutes', 'windcodex-scraperblock' ); ?></span><span class="gg-pro-tag gg-pro-bad"><?php esc_html_e( 'Blocked', 'windcodex-scraperblock' ); ?></span></div>
+		</div>
+		<div class="gg-pro-card gg-pro-box">
 			<div class="gg-pro-head"><span class="gg-pro-sq"><span class="dashicons dashicons-hidden" aria-hidden="true"></span></span><?php esc_html_e( 'Honeypot traps', 'windcodex-scraperblock' ); ?></div>
 			<p class="gg-pro-muted"><?php esc_html_e( 'A hidden link that only bots follow. Whoever follows it is blocked for an hour.', 'windcodex-scraperblock' ); ?></p>
 			<div class="gg-pro-line"><span><?php esc_html_e( 'Real visitor', 'windcodex-scraperblock' ); ?></span><span class="gg-pro-tag gg-pro-good"><?php esc_html_e( 'Never sees it', 'windcodex-scraperblock' ); ?></span></div>
@@ -137,7 +170,7 @@ $scraperblock_promo_no  = '<span aria-hidden="true">&ndash;</span><span class="s
 		</div>
 		<div class="gg-pro-card gg-pro-box">
 			<div class="gg-pro-head"><span class="gg-pro-sq"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span></span><?php esc_html_e( 'Reports and alerts', 'windcodex-scraperblock' ); ?></div>
-			<p class="gg-pro-muted"><?php esc_html_e( 'Charts, top reasons and countries, CSV export and email alerts. Sample data shown.', 'windcodex-scraperblock' ); ?></p>
+			<p class="gg-pro-muted"><?php esc_html_e( '7, 30 and 90 day trends, top reasons and countries, CSV export and email alerts. Sample data shown.', 'windcodex-scraperblock' ); ?></p>
 			<div class="gg-pro-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 		</div>
 	</div>

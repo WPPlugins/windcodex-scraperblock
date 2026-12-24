@@ -6,13 +6,25 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$scraperblock_tabs = array(
+	'general' => array( __( 'General', 'windcodex-scraperblock' ), 'dashicons-admin-appearance' ),
+	'bots' => array( __( 'Bots', 'windcodex-scraperblock' ), 'dashicons-visibility' ),
+	'access' => array( __( 'Access & Limits', 'windcodex-scraperblock' ), 'dashicons-admin-generic' ),
+	'logs' => array( __( 'Logs', 'windcodex-scraperblock' ), 'dashicons-list-view' ),
+	'pro' => array( __( 'PRO Features', 'windcodex-scraperblock' ), 'dashicons-awards' ),
+);
+$scraperblock_active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+if ( ! isset( $scraperblock_tabs[ $scraperblock_active_tab ] ) ) {
+	$scraperblock_active_tab = 'general';
+}
 ?>
 <div class="gg-header-card">
 	<div class="gg-header-card-inner">
 		<div class="gg-breadcrumb">
 			<a href="<?php echo esc_url( admin_url( 'options-general.php?page=scraperblock-settings' ) ); ?>"><?php esc_html_e( 'ScraperBlock', 'windcodex-scraperblock' ); ?></a>
 			<span class="gg-breadcrumb-sep">/</span>
-			<span id="gg-breadcrumb-current"><?php esc_html_e( 'General', 'windcodex-scraperblock' ); ?></span>
+			<span id="gg-breadcrumb-current"><?php echo esc_html( $scraperblock_tabs[ $scraperblock_active_tab ][0] ); ?></span>
 		</div>
 		<div class="gg-help-wrap">
 			<button type="button" class="gg-help-btn" id="gg-help-btn" aria-expanded="false" aria-haspopup="true" aria-controls="gg-help-dropdown">
@@ -52,15 +64,16 @@ defined( 'ABSPATH' ) || exit;
 <div class="wrap gg-wrap">
 <?php do_action( 'scraperblock_before_settings' ); ?>
 	<div class="gg-tabs-nav" role="tablist">
-		<button class="gg-tab-btn gg-tab-active" data-tab="general" data-breadcrumb="General" aria-selected="true"><span class="dashicons dashicons-admin-appearance"></span><?php esc_html_e( 'General', 'windcodex-scraperblock' ); ?></button>
-		<button class="gg-tab-btn" data-tab="logs" data-breadcrumb="Logs" aria-selected="false"><span class="dashicons dashicons-list-view"></span><?php esc_html_e( 'Logs', 'windcodex-scraperblock' ); ?></button>
-		<button class="gg-tab-btn" data-tab="pro" data-breadcrumb="<?php esc_attr_e( 'PRO Features', 'windcodex-scraperblock' ); ?>"><span class="dashicons dashicons-awards"></span><?php esc_html_e( 'PRO Features', 'windcodex-scraperblock' ); ?></button>
+		<?php foreach ( $scraperblock_tabs as $scraperblock_tab_id => $scraperblock_tab ) : ?>
+			<?php $scraperblock_is_active = $scraperblock_tab_id === $scraperblock_active_tab; ?>
+			<button type="button" class="gg-tab-btn<?php echo $scraperblock_is_active ? ' gg-tab-active' : ''; ?>" data-tab="<?php echo esc_attr( $scraperblock_tab_id ); ?>" data-breadcrumb="<?php echo esc_attr( $scraperblock_tab[0] ); ?>" role="tab" aria-selected="<?php echo $scraperblock_is_active ? 'true' : 'false'; ?>"><span class="dashicons <?php echo esc_attr( $scraperblock_tab[1] ); ?>"></span><?php echo esc_html( $scraperblock_tab[0] ); ?></button>
+		<?php endforeach; ?>
 	</div>
 
 	<form method="post" action="options.php" id="gg-settings-form">
 		<?php settings_fields( 'scraperblock_settings_group' ); ?>
 
-		<div class="gg-tab-panel gg-tab-panel-active" data-panel="general">
+		<div class="gg-tab-panel<?php echo 'general' === $scraperblock_active_tab ? ' gg-tab-panel-active' : ''; ?>" data-panel="general">
 			<?php
 			if ( 'yes' === ( $settings['protection_enabled'] ?? 'yes' ) ) {
 				$scraperblock_bar_lead = __( 'Bot protection is on.', 'windcodex-scraperblock' );
@@ -86,34 +99,14 @@ defined( 'ABSPATH' ) || exit;
 			<div class="gg-card">
 				<div class="gg-card-header">
 					<div>
-						<div class="gg-card-header-title"><?php esc_html_e( 'Core Features', 'windcodex-scraperblock' ); ?></div>
-						<div class="gg-card-header-sub"><?php esc_html_e( 'Configure core bot protection controls for your site.', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-title"><?php esc_html_e( 'Protection', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-sub"><?php esc_html_e( 'What gets checked on every request.', 'windcodex-scraperblock' ); ?></div>
 					</div>
 				</div>
 
 				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">Enable Protection</div><div class="gg-row-hint">Enable or disable all bot protection logic.</div></div>
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Enable Protection', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Enable or disable all bot protection logic.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[protection_enabled]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['protection_enabled'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
-				</div>
-
-				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">robots.txt Blocking</div><div class="gg-row-hint">Lightweight crawler guidance layer.</div></div>
-					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_robots_blocking]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_robots_blocking'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
-				</div>
-
-				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">.htaccess Blocking</div><div class="gg-row-hint"><?php esc_html_e( 'Strong server-level blocking (Apache only). Recommended if you use a page cache, because cached pages are served before WordPress can check the visitor.', 'windcodex-scraperblock' ); ?></div></div>
-					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_htaccess_blocking]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_htaccess_blocking'] ?? 'no', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
-				</div>
-
-				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">noai / Meta Tags</div><div class="gg-row-hint">Tells AI bots not to use your content for training.</div></div>
-					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_meta_noai]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_meta_noai'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
-				</div>
-
-				<div class="gg-form-row">
-					<div class="gg-row-label"><div class="gg-row-title">Per-page Control</div><div class="gg-row-hint">Useful for public pages you want to allow.</div></div>
-					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_per_page_control]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_per_page_control'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
 				</div>
 
 				<div class="gg-form-row">
@@ -124,6 +117,45 @@ defined( 'ABSPATH' ) || exit;
 				<div class="gg-form-row">
 					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Block Empty User-Agent', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Block requests that send no user agent at all. Browsers always send one; many old scraping tools do not.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[block_empty_user_agent]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['block_empty_user_agent'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+			</div>
+			<div class="gg-card">
+				<div class="gg-card-header">
+					<div>
+						<div class="gg-card-header-title"><?php esc_html_e( 'Signals to Crawlers', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-sub"><?php esc_html_e( 'Rules and hints that crawlers and your server read.', 'windcodex-scraperblock' ); ?></div>
+					</div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'robots.txt Blocking', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Lightweight crawler guidance layer.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_robots_blocking]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_robots_blocking'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( '.htaccess Blocking', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Strong server-level blocking (Apache only). Recommended if you use a page cache, because cached pages are served before WordPress can check the visitor.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_htaccess_blocking]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_htaccess_blocking'] ?? 'no', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'noai / Meta Tags', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Tells AI bots not to use your content for training.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_meta_noai]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_meta_noai'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Per-page Control', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Useful for public pages you want to allow.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body"><label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_per_page_control]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_per_page_control'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="gg-tab-panel<?php echo 'bots' === $scraperblock_active_tab ? ' gg-tab-panel-active' : ''; ?>" data-panel="bots">
+			<div class="gg-card">
+				<div class="gg-card-header">
+					<div>
+						<div class="gg-card-header-title"><?php esc_html_e( 'Bots', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-sub"><?php esc_html_e( 'Choose which bots are blocked.', 'windcodex-scraperblock' ); ?></div>
+					</div>
 				</div>
 
 				<div class="gg-form-row">
@@ -148,6 +180,57 @@ defined( 'ABSPATH' ) || exit;
 					</div>
 				</div>
 
+				<div class="gg-form-row gg-custom-ua-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Custom User-agents', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Extend built-in blocklist with your own patterns.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body">
+						<textarea class="gg-input" name="scraperblock_settings[custom_user_agents]" rows="5" placeholder="<?php echo esc_attr( __( 'One bot signature per line', 'windcodex-scraperblock' ) ); ?>&#10;SomeBot&#10;python-requests&#10;curl/"><?php echo esc_textarea( (string) ( $settings['custom_user_agents'] ?? '' ) ); ?></textarea>
+						<div class="gg-botlist-showcase">
+							<div class="gg-botlist-card">
+								<div class="gg-botlist-head">
+									<div class="gg-botlist-title"><?php esc_html_e( 'Default Bot List', 'windcodex-scraperblock' ); ?></div>
+									<div class="gg-botlist-sub"><?php echo esc_html( /* translators: %d: number of bot signatures */
+									sprintf( __( 'Default list: %d signatures', 'windcodex-scraperblock' ), count( $default_bot_list ) ) ); ?></div>
+								</div>
+								<input type="text" class="gg-input gg-input-sm gg-botlist-search" data-botlist-filter="chips" placeholder="<?php esc_attr_e( 'Search bot signature...', 'windcodex-scraperblock' ); ?>">
+								<div class="gg-botlist-chips">
+									<?php foreach ( $default_bot_list as $scraperblock_bot_signature ) : ?>
+										<span class="gg-bot-chip" data-bot-signature="<?php echo esc_attr( strtolower( (string) $scraperblock_bot_signature ) ); ?>"><?php echo esc_html( (string) $scraperblock_bot_signature ); ?></span>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="gg-tab-panel<?php echo 'access' === $scraperblock_active_tab ? ' gg-tab-panel-active' : ''; ?>" data-panel="access">
+			<div class="gg-card">
+				<div class="gg-card-header">
+					<div>
+						<div class="gg-card-header-title"><?php esc_html_e( 'Rate Limits', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-sub"><?php esc_html_e( 'Stop visitors who read faster than a person.', 'windcodex-scraperblock' ); ?></div>
+					</div>
+				</div>
+
+				<div class="gg-form-row gg-rate-limit-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Basic Rate Limiting', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Helps reduce aggressive repeated hits.', 'windcodex-scraperblock' ); ?></div></div>
+					<div class="gg-row-body gg-inline-fields">
+						<label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_rate_limit]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_rate_limit'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label>
+						<input type="number" min="1" class="gg-input gg-input-sm gg-rate-limit-input" name="scraperblock_settings[requests_per_minute]" value="<?php echo esc_attr( (string) ( $settings['requests_per_minute'] ?? 60 ) ); ?>">
+						<span class="gg-inline-text"><?php esc_html_e( 'requests per minute', 'windcodex-scraperblock' ); ?></span>
+						<div class="gg-field-hint"><?php esc_html_e( 'Recommended: 30-120. Lower = stricter.', 'windcodex-scraperblock' ); ?></div>
+					</div>
+				</div>
+			</div>
+			<div class="gg-card">
+				<div class="gg-card-header">
+					<div>
+						<div class="gg-card-header-title"><?php esc_html_e( 'IP Addresses', 'windcodex-scraperblock' ); ?></div>
+						<div class="gg-card-header-sub"><?php esc_html_e( 'Who is never blocked, and how addresses are detected.', 'windcodex-scraperblock' ); ?></div>
+					</div>
+				</div>
+
 				<div class="gg-form-row">
 					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Never Block (Safe IPs)', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'These IP addresses are never blocked or rate limited. Add your own IP and any uptime monitor so you cannot lock yourself out.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body">
@@ -167,40 +250,35 @@ defined( 'ABSPATH' ) || exit;
 					</div>
 				</div>
 
-				<div class="gg-form-row gg-rate-limit-row">
-					<div class="gg-row-label"><div class="gg-row-title">Basic Rate Limiting</div><div class="gg-row-hint">Helps reduce aggressive repeated hits.</div></div>
-					<div class="gg-row-body gg-inline-fields">
-						<label class="gg-toggle-wrap"><input type="checkbox" name="scraperblock_settings[enable_rate_limit]" value="yes" class="gg-toggle-checkbox" <?php checked( $settings['enable_rate_limit'] ?? 'yes', 'yes' ); ?>><span class="gg-toggle-track"><span class="gg-toggle-thumb"></span></span></label>
-						<input type="number" min="1" class="gg-input gg-input-sm gg-rate-limit-input" name="scraperblock_settings[requests_per_minute]" value="<?php echo esc_attr( (string) ( $settings['requests_per_minute'] ?? 60 ) ); ?>">
-						<span class="gg-inline-text"><?php esc_html_e( 'requests per minute', 'windcodex-scraperblock' ); ?></span>
-						<div class="gg-field-hint"><?php esc_html_e( 'Recommended: 30-120. Lower = stricter.', 'windcodex-scraperblock' ); ?></div>
-					</div>
-				</div>
-
-				<div class="gg-form-row gg-form-row-last gg-custom-ua-row">
-					<div class="gg-row-label"><div class="gg-row-title">Custom User-agents</div><div class="gg-row-hint">Extend built-in blocklist with your own patterns.</div></div>
+				<?php
+				$scraperblock_remote = sanitize_text_field( wp_unslash( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) ) );
+				$scraperblock_rules  = new ScraperBlock_Rules();
+				$scraperblock_via    = ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) && filter_var( $scraperblock_remote, FILTER_VALIDATE_IP ) && ! $scraperblock_rules->is_proxy( $scraperblock_remote );
+				?>
+				<div class="gg-form-row">
+					<div class="gg-row-label"><div class="gg-row-title"><?php esc_html_e( 'Trusted Proxies', 'windcodex-scraperblock' ); ?></div><div class="gg-row-hint"><?php esc_html_e( 'Only needed for a CDN or load balancer other than Cloudflare. One IP or range per line.', 'windcodex-scraperblock' ); ?></div></div>
 					<div class="gg-row-body">
-						<textarea class="gg-input" name="scraperblock_settings[custom_user_agents]" rows="5" placeholder="One bot signature per line&#10;Examples:&#10;SomeBot&#10;python-requests&#10;curl/"><?php echo esc_textarea( (string) ( $settings['custom_user_agents'] ?? '' ) ); ?></textarea>
-						<div class="gg-botlist-showcase">
-							<div class="gg-botlist-card">
-								<div class="gg-botlist-head">
-									<div class="gg-botlist-title"><?php esc_html_e( 'Default Bot List', 'windcodex-scraperblock' ); ?></div>
-									<div class="gg-botlist-sub"><?php echo esc_html( sprintf( 'Default list: %d signatures', count( $default_bot_list ) ) ); ?></div>
-								</div>
-								<input type="text" class="gg-input gg-input-sm gg-botlist-search" data-botlist-filter="chips" placeholder="<?php esc_attr_e( 'Search bot signature...', 'windcodex-scraperblock' ); ?>">
-								<div class="gg-botlist-chips">
-									<?php foreach ( $default_bot_list as $scraperblock_bot_signature ) : ?>
-										<span class="gg-bot-chip" data-bot-signature="<?php echo esc_attr( strtolower( (string) $scraperblock_bot_signature ) ); ?>"><?php echo esc_html( (string) $scraperblock_bot_signature ); ?></span>
-									<?php endforeach; ?>
-								</div>
-							</div>
-						</div>
+						<textarea class="gg-input" name="scraperblock_settings[trusted_proxies]" rows="3" placeholder="203.0.113.0/24"><?php echo esc_textarea( (string) ( $settings['trusted_proxies'] ?? '' ) ); ?></textarea>
+						<p class="gg-field-hint">
+							<?php
+							/* translators: %s: IP address */
+							echo esc_html( sprintf( __( 'Your IP as ScraperBlock sees it: %s', 'windcodex-scraperblock' ), $scraperblock_rules->get_client_ip() ) );
+							?>
+						</p>
+						<?php if ( $scraperblock_via ) : ?>
+							<p class="gg-field-hint"><strong>
+								<?php
+								/* translators: %s: IP address */
+								echo esc_html( sprintf( __( 'This request came through %s. If that is your CDN or load balancer, add it here, or all visitors are counted as that one address.', 'windcodex-scraperblock' ), $scraperblock_remote ) );
+								?>
+							</strong></p>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>
 		</div>
 
-		<div class="gg-footer-bar" id="gg-footer-bar" data-tab-visible="general">
+		<div class="gg-footer-bar" id="gg-footer-bar" data-tab-visible="general,bots,access">
 			<div class="gg-footer-left">
 				<button type="button" id="gg-save-btn" class="gg-btn-primary">
 					<span class="gg-btn-label"><?php esc_html_e( 'Save Settings', 'windcodex-scraperblock' ); ?></span>
@@ -213,11 +291,11 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</form>
 
-	<div class="gg-tab-panel" data-panel="pro">
+	<div class="gg-tab-panel<?php echo 'pro' === $scraperblock_active_tab ? ' gg-tab-panel-active' : ''; ?>" data-panel="pro">
 		<?php require __DIR__ . '/tab-pro.php'; ?>
 	</div>
 
-	<div class="gg-tab-panel" data-panel="logs">
+	<div class="gg-tab-panel<?php echo 'logs' === $scraperblock_active_tab ? ' gg-tab-panel-active' : ''; ?>" data-panel="logs">
 		<?php
 		$scraperblock_bar_n = count( (array) $logs );
 		if ( $scraperblock_bar_n ) {
@@ -245,7 +323,7 @@ defined( 'ABSPATH' ) || exit;
 					<div class="notice notice-success inline wc-notice"><p><?php esc_html_e( 'Logs cleared.', 'windcodex-scraperblock' ); ?></p></div>
 				<?php endif; ?>
 				<?php if ( empty( $logs ) ) : ?>
-					<p class="gg-empty-logs-msg">No blocked requests yet - your site is clean or protection just started.</p>
+					<p class="gg-empty-logs-msg"><?php esc_html_e( 'No blocked requests yet - your site is clean or protection just started.', 'windcodex-scraperblock' ); ?></p>
 				<?php else : ?>
 					<table class="widefat striped">
 						<thead>
@@ -266,7 +344,7 @@ defined( 'ABSPATH' ) || exit;
 									? sprintf(
 										/* translators: %s: human-readable elapsed time (for example, "5 minutes"). */
 										__( '%s ago', 'windcodex-scraperblock' ),
-										human_time_diff( $scraperblock_time_unix, current_time( 'timestamp' ) )
+										human_time_diff( $scraperblock_time_unix, time() )
 									)
 									: $scraperblock_time_raw;
 								$scraperblock_ua_label   = (string) ( $scraperblock_row['ua'] ?? '' );

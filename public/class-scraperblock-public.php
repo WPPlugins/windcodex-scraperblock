@@ -180,7 +180,8 @@ class ScraperBlock_Public {
 			$local_ips[] = $server_addr;
 		}
 
-		$is_local_request      = in_array( $ip, $local_ips, true ) || in_array( $remote_addr, $local_ips, true );
+		// The detected IP only: behind a local proxy every visitor shares REMOTE_ADDR.
+		$is_local_request      = in_array( $ip, $local_ips, true );
 		$is_wordpress_loopback = '' !== $ua && false !== stripos( $ua, 'WordPress/' );
 		$is_plugin_check       = '' !== $ua && false !== stripos( $ua, 'plugin-check' );
 		$default_bypass        = $is_local_request && ( $is_wordpress_loopback || $is_plugin_check );

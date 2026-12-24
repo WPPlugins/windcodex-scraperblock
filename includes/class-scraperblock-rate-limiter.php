@@ -19,7 +19,9 @@ class ScraperBlock_Rate_Limiter {
 			return true;
 		}
 
-		$key = 'scraperblock_rl_' . md5( strtolower( $ip . '|' . $ua ) );
+		// Per address only: counting the user agent too would let a scraper reset
+		// its count by changing it on every request.
+		$key = 'scraperblock_rl_' . md5( strtolower( $ip ) );
 		$hit = (int) get_transient( $key );
 
 		if ( $hit >= $limit ) {

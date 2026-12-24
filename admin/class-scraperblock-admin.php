@@ -50,6 +50,8 @@ class ScraperBlock_Admin {
 
 		$clean['allowed_ips']              = implode( "\n", ScraperBlock_Rules::parse_ip_list( (string) ( $input['allowed_ips'] ?? '' ), ScraperBlock_Rules::MAX_ALLOWED_IPS ) );
 
+		$clean['trusted_proxies']          = ScraperBlock_Rules::sanitize_proxy_list( (string) ( $input['trusted_proxies'] ?? '' ) );
+
 		$posted_categories = isset( $input['allowed_bot_categories'] ) && is_array( $input['allowed_bot_categories'] )
 			? array_map( 'sanitize_key', $input['allowed_bot_categories'] )
 			: array();
@@ -161,7 +163,7 @@ class ScraperBlock_Admin {
 
 		check_admin_referer( 'scraperblock_clear_logs' );
 		$this->logger->clear();
-		wp_safe_redirect( admin_url( 'options-general.php?page=scraperblock-settings&cleared=1' ) );
+		wp_safe_redirect( admin_url( 'options-general.php?page=scraperblock-settings&tab=logs&cleared=1' ) );
 		exit;
 	}
 

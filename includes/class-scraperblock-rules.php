@@ -26,6 +26,7 @@ class ScraperBlock_Rules {
 			'allow_ai_search_bots'      => 'no',
 			'allowed_bot_categories'    => array(),
 			'allowed_ips'               => '',
+			'trusted_proxies'           => '',
 		);
 	}
 
@@ -247,24 +248,127 @@ class ScraperBlock_Rules {
 		return false;
 	}
 
+	/** Cloudflare's published ranges (https://www.cloudflare.com/ips/). */
+	private const CLOUDFLARE_RANGES = array(
+		'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+		'108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+		'162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+		'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+		'2a06:98c0::/29', '2c0f:f248::/32',
+	);
+
+	/**
+	 * Client IP that a visitor cannot fake by sending headers. Forwarding headers
+	 * are only believed when the connection comes from a proxy: Cloudflare, a
+	 * local reverse proxy or an address listed under Trusted Proxies.
+	 */
 	public function get_client_ip(): string {
-		$keys = array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR' );
-		foreach ( $keys as $key ) {
-			if ( empty( $_SERVER[ $key ] ) ) {
-				continue;
-			}
-			$raw = sanitize_text_field( wp_unslash( (string) $_SERVER[ $key ] ) );
-			$ip  = trim( explode( ',', $raw )[0] ?? '' );
-			if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
-				return $ip;
+		$remote = $this->server_ip( 'REMOTE_ADDR' );
+		$ip     = $remote;
+
+		if ( '' !== $remote && $this->is_proxy( $remote ) ) {
+			$cloudflare = $this->server_ip( 'HTTP_CF_CONNECTING_IP' );
+			$raw        = sanitize_text_field( wp_unslash( (string) ( $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '' ) ) );
+			$chain      = array_reverse( array_filter( array_map( 'trim', explode( ',', $raw ) ) ) );
+
+			if ( '' !== $cloudflare && $this->in_ranges( $remote, self::CLOUDFLARE_RANGES ) ) {
+				$ip = $cloudflare;
+			} elseif ( $chain ) {
+				// Each proxy appends the address it saw, so read from the right.
+				foreach ( $chain as $entry ) {
+					if ( ! filter_var( $entry, FILTER_VALIDATE_IP ) ) {
+						break;
+					}
+					$ip = $entry;
+					if ( '' !== $cloudflare && $this->in_ranges( $entry, self::CLOUDFLARE_RANGES ) ) {
+						$ip = $cloudflare;
+						break;
+					}
+					if ( ! $this->is_proxy( $entry ) ) {
+						break;
+					}
+				}
+			} elseif ( '' !== $this->server_ip( 'HTTP_X_REAL_IP' ) ) {
+				$ip = $this->server_ip( 'HTTP_X_REAL_IP' );
 			}
 		}
-		return '';
+
+		/**
+		 * Filter the detected client IP.
+		 *
+		 * @param string $ip     Detected IP.
+		 * @param string $remote REMOTE_ADDR value.
+		 */
+		return (string) apply_filters( 'scraperblock_visitor_ip', $ip, $remote );
+	}
+
+	/**
+	 * Whether forwarding headers sent by this address can be believed.
+	 */
+	public function is_proxy( string $ip ): bool {
+		if ( false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+			return true;
+		}
+		if ( $ip === $this->server_ip( 'SERVER_ADDR' ) ) {
+			return true;
+		}
+		$settings = $this->get_settings();
+		$trusted  = (array) preg_split( '/[\s,]+/', (string) ( $settings['trusted_proxies'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+		return $this->in_ranges( $ip, self::CLOUDFLARE_RANGES ) || $this->in_ranges( $ip, $trusted );
+	}
+
+	/**
+	 * IPv4 or IPv6 addresses and ranges, one per line. Very wide ranges are
+	 * refused, because they would make the headers trustworthy from anywhere.
+	 */
+	public static function sanitize_proxy_list( string $raw ): string {
+		$clean = array();
+		foreach ( (array) preg_split( '/[\s,]+/', $raw, -1, PREG_SPLIT_NO_EMPTY ) as $entry ) {
+			list( $ip, $mask ) = array_pad( explode( '/', sanitize_text_field( $entry ), 2 ), 2, null );
+			if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				continue;
+			}
+			$max = false !== strpos( $ip, ':' ) ? 128 : 32;
+			if ( null === $mask ) {
+				$clean[] = $ip;
+			} elseif ( ctype_digit( $mask ) && (int) $mask >= 8 && (int) $mask <= $max ) {
+				$clean[] = $ip . '/' . (int) $mask;
+			}
+		}
+		return implode( "\n", array_values( array_unique( $clean ) ) );
+	}
+
+	private function server_ip( string $key ): string {
+		$value = trim( sanitize_text_field( wp_unslash( (string) ( $_SERVER[ $key ] ?? '' ) ) ) );
+		return filter_var( $value, FILTER_VALIDATE_IP ) ? $value : '';
+	}
+
+	private function in_ranges( string $ip, array $ranges ): bool {
+		$packed = inet_pton( $ip );
+		if ( false === $packed ) {
+			return false;
+		}
+		foreach ( $ranges as $range ) {
+			list( $subnet, $bits ) = array_pad( explode( '/', $range, 2 ), 2, null );
+			$network = filter_var( $subnet, FILTER_VALIDATE_IP ) ? inet_pton( $subnet ) : false;
+			if ( false === $network || strlen( $network ) !== strlen( $packed ) ) {
+				continue;
+			}
+			// A single address matches in full.
+			$bits  = null === $bits ? strlen( $network ) * 8 : min( (int) $bits, strlen( $network ) * 8 );
+			$bytes = intdiv( $bits, 8 );
+			if ( substr( $packed, 0, $bytes ) !== substr( $network, 0, $bytes ) ) {
+				continue;
+			}
+			$rest = $bits % 8;
+			if ( 0 === $rest ) {
+				return true;
+			}
+			$mask = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
+			if ( ( ord( $packed[ $bytes ] ) & $mask ) === ( ord( $network[ $bytes ] ) & $mask ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 }
-
-
-
-
-
-

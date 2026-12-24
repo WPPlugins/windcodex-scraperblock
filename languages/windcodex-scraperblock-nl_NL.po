@@ -1,0 +1,1036 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WindCodex ScraperBlock 1.1.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-scraperblock\n"
+"POT-Creation-Date: 2026-12-24T05:11:24+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: windcodex-scraperblock\n"
+"PO-Revision-Date: 2026-12-24T05:11:24+00:00\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language-Team: Dutch\n"
+
+#: admin/class-scraperblock-admin.php:21
+#: admin/class-scraperblock-admin.php:22
+#: admin/class-scraperblock-admin.php:239
+#: admin/views/settings-page.php:25
+msgid "ScraperBlock"
+msgstr "ScraperBlock"
+
+#: admin/class-scraperblock-admin.php:66
+msgid "You do not have permission to access this page."
+msgstr "Je hebt geen toestemming om deze pagina te bekijken."
+
+#: admin/class-scraperblock-admin.php:107
+msgid "Your IP was added. Save settings to apply."
+msgstr "Je IP is toegevoegd. Sla de instellingen op om toe te passen."
+
+#: admin/class-scraperblock-admin.php:108
+msgid "Your IP is already on the list."
+msgstr "Je IP staat al op de lijst."
+
+#: admin/class-scraperblock-admin.php:109
+msgid "The safe list is full."
+msgstr "De veilige lijst is vol."
+
+#: admin/class-scraperblock-admin.php:110
+msgid "Could not detect your IP address."
+msgstr "Je IP-adres kon niet worden herkend."
+
+#: admin/class-scraperblock-admin.php:111
+msgid "Saving..."
+msgstr "Opslaan..."
+
+#: admin/class-scraperblock-admin.php:112
+#: admin/class-scraperblock-admin.php:136
+msgid "Settings saved. Your changes are live."
+msgstr "Instellingen opgeslagen. Je wijzigingen zijn actief."
+
+#: admin/class-scraperblock-admin.php:113
+msgid "Could not save. Please try again."
+msgstr "Opslaan is niet gelukt. Probeer het opnieuw."
+
+#: admin/class-scraperblock-admin.php:114
+msgid "Reset all settings to default values?"
+msgstr "Alle instellingen terugzetten naar de standaardwaarden?"
+
+#: admin/class-scraperblock-admin.php:115
+#: admin/class-scraperblock-admin.php:153
+msgid "Settings reset. Default values are back."
+msgstr "Instellingen hersteld. De standaardwaarden zijn terug."
+
+#: admin/class-scraperblock-admin.php:116
+msgid "Could not reset. Please try again."
+msgstr "Herstellen is niet gelukt. Probeer het opnieuw."
+
+#: admin/class-scraperblock-admin.php:125
+#: admin/class-scraperblock-admin.php:144
+#: admin/class-scraperblock-admin.php:161
+#: admin/class-scraperblock-admin.php:172
+#: admin/class-scraperblock-notices.php:88
+msgid "You don't have access. Ask a site administrator."
+msgstr "Je hebt geen toegang. Vraag het een beheerder van de site."
+
+#: admin/class-scraperblock-admin.php:190
+msgid "ScraperBlock - Live Dashboard"
+msgstr "ScraperBlock - Live dashboard"
+
+#: admin/class-scraperblock-admin.php:201
+msgid "Blocked bots in last 24 hours"
+msgstr "Geblokkeerde bots in de laatste 24 uur"
+
+#. translators: %d: total number of blocked requests logged.
+#: admin/class-scraperblock-admin.php:206
+#, php-format
+msgid "Total logged blocks: %d"
+msgstr "Totaal gelogde blokkades: %d"
+
+#: admin/class-scraperblock-admin.php:211
+msgid "Open ScraperBlock Settings"
+msgstr "ScraperBlock-instellingen openen"
+
+#: admin/class-scraperblock-admin.php:254
+msgid "Disable protection for this page/post"
+msgstr "Bescherming voor deze pagina/dit bericht uitschakelen"
+
+#: admin/class-scraperblock-admin.php:281
+msgid "Settings"
+msgstr "Instellingen"
+
+#: admin/class-scraperblock-admin.php:282
+msgid "Docs"
+msgstr "Documentatie"
+
+#: admin/class-scraperblock-notices.php:57
+msgid "Is ScraperBlock protecting your content?"
+msgstr "Beschermt ScraperBlock je inhoud?"
+
+#: admin/class-scraperblock-notices.php:60
+msgid "You've been using ScraperBlock for 7 days — we hope it's keeping AI bots and content scrapers away from your site."
+msgstr "Je gebruikt ScraperBlock nu 7 dagen. We hopen dat het AI-bots en scrapers van je site weghoudt."
+
+#: admin/class-scraperblock-notices.php:62
+msgid "If it's been helpful, a quick review on WordPress.org takes less than 2 minutes and helps thousands of other site owners find the plugin."
+msgstr "Als het je heeft geholpen: een korte beoordeling op WordPress.org kost minder dan 2 minuten en helpt duizenden site-eigenaren de plugin te vinden."
+
+#: admin/class-scraperblock-notices.php:69
+msgid "Leave a Review"
+msgstr "Beoordeling achterlaten"
+
+#: admin/class-scraperblock-notices.php:72
+msgid "I already did"
+msgstr "Heb ik al gedaan"
+
+#: admin/class-scraperblock-notices.php:75
+msgid "Maybe Later"
+msgstr "Misschien later"
+
+#: admin/views/settings-page.php:11
+msgid "General"
+msgstr "Algemeen"
+
+#: admin/views/settings-page.php:12
+#: admin/views/settings-page.php:156
+msgid "Bots"
+msgstr "Bots"
+
+#: admin/views/settings-page.php:13
+msgid "Access & Limits"
+msgstr "Toegang en limieten"
+
+#: admin/views/settings-page.php:14
+msgid "Logs"
+msgstr "Logboeken"
+
+#: admin/views/settings-page.php:15
+msgid "PRO Features"
+msgstr "PRO-functies"
+
+#: admin/views/settings-page.php:32
+msgid "Help"
+msgstr "Help"
+
+#: admin/views/settings-page.php:36
+msgid "Need a hand?"
+msgstr "Hulp nodig?"
+
+#: admin/views/settings-page.php:37
+msgid "ScraperBlock help and links"
+msgstr "ScraperBlock-hulp en links"
+
+#: admin/views/settings-page.php:41
+msgid "Documentation"
+msgstr "Documentatie"
+
+#: admin/views/settings-page.php:46
+msgid "Support Forum"
+msgstr "Supportforum"
+
+#: admin/views/settings-page.php:51
+msgid "Submit a Review"
+msgstr "Beoordeling plaatsen"
+
+#: admin/views/settings-page.php:56
+msgid "See PRO features"
+msgstr "Bekijk PRO-functies"
+
+#: admin/views/settings-page.php:79
+msgid "Bot protection is on."
+msgstr "Botbescherming staat aan."
+
+#. translators: %s: requests per minute
+#: admin/views/settings-page.php:82
+#, php-format
+msgid "Visitors sending more than %s requests a minute are rate limited."
+msgstr "Bezoekers met meer dan %s verzoeken per minuut worden afgeremd."
+
+#. translators: %s: requests per minute
+#: admin/views/settings-page.php:84
+msgid "Rate limiting is off."
+msgstr "Het afremmen van verzoeken staat uit."
+
+#: admin/views/settings-page.php:87
+msgid "Bot protection is switched off."
+msgstr "Botbescherming staat uit."
+
+#: admin/views/settings-page.php:88
+msgid "Turn on Enable Protection to start blocking scrapers and unwanted bots."
+msgstr "Zet \"Bescherming inschakelen\" aan om scrapers en ongewenste bots te blokkeren."
+
+#: admin/views/settings-page.php:102
+#: admin/views/tab-pro.php:92
+msgid "Protection"
+msgstr "Bescherming"
+
+#: admin/views/settings-page.php:103
+msgid "What gets checked on every request."
+msgstr "Wat bij elk verzoek wordt gecontroleerd."
+
+#: admin/views/settings-page.php:108
+msgid "Enable Protection"
+msgstr "Bescherming inschakelen"
+
+#: admin/views/settings-page.php:108
+msgid "Enable or disable all bot protection logic."
+msgstr "Schakelt alle botbescherming in of uit."
+
+#: admin/views/settings-page.php:113
+msgid "Protect REST API"
+msgstr "REST API beschermen"
+
+#: admin/views/settings-page.php:113
+msgid "Apply the bot rules to /wp-json/ too. Without this, a blocked bot can still read your posts and pages as JSON. Signed-in users are not affected."
+msgstr "Past de botregels ook toe op /wp-json/. Zonder dit kan een geblokkeerde bot je berichten en pagina's nog als JSON lezen. Ingelogde gebruikers merken niets."
+
+#: admin/views/settings-page.php:118
+msgid "Block Empty User-Agent"
+msgstr "Lege User-Agent blokkeren"
+
+#: admin/views/settings-page.php:118
+msgid "Block requests that send no user agent at all. Browsers always send one; many old scraping tools do not."
+msgstr "Blokkeert verzoeken zonder user agent. Browsers sturen er altijd een; veel oude scrapingtools niet."
+
+#: admin/views/settings-page.php:125
+msgid "Signals to Crawlers"
+msgstr "Signalen voor crawlers"
+
+#: admin/views/settings-page.php:126
+msgid "Rules and hints that crawlers and your server read."
+msgstr "Regels en aanwijzingen die crawlers en je server lezen."
+
+#: admin/views/settings-page.php:131
+msgid "robots.txt Blocking"
+msgstr "Blokkeren via robots.txt"
+
+#: admin/views/settings-page.php:131
+msgid "Lightweight crawler guidance layer."
+msgstr "Lichte laag met aanwijzingen voor crawlers."
+
+#: admin/views/settings-page.php:136
+msgid ".htaccess Blocking"
+msgstr "Blokkeren via .htaccess"
+
+#: admin/views/settings-page.php:136
+msgid "Strong server-level blocking (Apache only). Recommended if you use a page cache, because cached pages are served before WordPress can check the visitor."
+msgstr "Sterke blokkade op serverniveau (alleen Apache). Aanbevolen bij paginacache, omdat gecachte pagina's worden geleverd voordat WordPress de bezoeker kan controleren."
+
+#: admin/views/settings-page.php:141
+msgid "noai / Meta Tags"
+msgstr "noai-metatags"
+
+#: admin/views/settings-page.php:141
+msgid "Tells AI bots not to use your content for training."
+msgstr "Vertelt AI-bots je inhoud niet voor training te gebruiken."
+
+#: admin/views/settings-page.php:146
+msgid "Per-page Control"
+msgstr "Beheer per pagina"
+
+#: admin/views/settings-page.php:146
+msgid "Useful for public pages you want to allow."
+msgstr "Handig voor openbare pagina's die je wilt toestaan."
+
+#: admin/views/settings-page.php:157
+msgid "Choose which bots are blocked."
+msgstr "Kies welke bots worden geblokkeerd."
+
+#: admin/views/settings-page.php:162
+msgid "Allow AI Search Bots"
+msgstr "AI-zoekbots toestaan"
+
+#: admin/views/settings-page.php:162
+msgid "Let OAI-SearchBot, ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, DuckAssistBot and MistralAI-User read your pages so your store can appear in AI answers. AI training crawlers stay blocked."
+msgstr "Laat OAI-SearchBot, ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, DuckAssistBot en MistralAI-User je pagina's lezen, zodat je winkel in AI-antwoorden kan verschijnen. AI-trainingscrawlers blijven geblokkeerd."
+
+#: admin/views/settings-page.php:167
+msgid "Allowed Bot Groups"
+msgstr "Toegestane botgroepen"
+
+#: admin/views/settings-page.php:167
+msgid "Tick a group to let those built-in bots through. Unticked groups stay blocked. AI training crawlers are always blocked."
+msgstr "Vink een groep aan om die ingebouwde bots door te laten. Niet-aangevinkte groepen blijven geblokkeerd. AI-trainingscrawlers worden altijd geblokkeerd."
+
+#: admin/views/settings-page.php:184
+msgid "Custom User-agents"
+msgstr "Eigen User-Agents"
+
+#: admin/views/settings-page.php:184
+msgid "Extend built-in blocklist with your own patterns."
+msgstr "Vul de ingebouwde blokkeerlijst aan met je eigen patronen."
+
+#: admin/views/settings-page.php:186
+msgid "One bot signature per line"
+msgstr "Eén botsignatuur per regel"
+
+#: admin/views/settings-page.php:190
+msgid "Default Bot List"
+msgstr "Standaard botlijst"
+
+#. translators: %d: number of bot signatures
+#: admin/views/settings-page.php:192
+#, php-format
+msgid "Default list: %d signatures"
+msgstr "Standaardlijst: %d signaturen"
+
+#. translators: %d: number of bot signatures
+#: admin/views/settings-page.php:194
+msgid "Search bot signature..."
+msgstr "Botsignatuur zoeken..."
+
+#: admin/views/settings-page.php:211
+msgid "Rate Limits"
+msgstr "Limieten voor verzoeken"
+
+#: admin/views/settings-page.php:212
+msgid "Stop visitors who read faster than a person."
+msgstr "Stop bezoekers die sneller lezen dan een mens."
+
+#: admin/views/settings-page.php:217
+msgid "Basic Rate Limiting"
+msgstr "Basisbeperking van verzoeken"
+
+#: admin/views/settings-page.php:217
+msgid "Helps reduce aggressive repeated hits."
+msgstr "Helpt agressieve herhaalde bezoeken te verminderen."
+
+#: admin/views/settings-page.php:221
+msgid "requests per minute"
+msgstr "verzoeken per minuut"
+
+#: admin/views/settings-page.php:222
+msgid "Recommended: 30-120. Lower = stricter."
+msgstr "Aanbevolen: 30-120. Lager = strenger."
+
+#: admin/views/settings-page.php:229
+msgid "IP Addresses"
+msgstr "IP-adressen"
+
+#: admin/views/settings-page.php:230
+msgid "Who is never blocked, and how addresses are detected."
+msgstr "Wie nooit wordt geblokkeerd en hoe adressen worden herkend."
+
+#: admin/views/settings-page.php:235
+msgid "Never Block (Safe IPs)"
+msgstr "Nooit blokkeren (veilige IP's)"
+
+#: admin/views/settings-page.php:235
+msgid "These IP addresses are never blocked or rate limited. Add your own IP and any uptime monitor so you cannot lock yourself out."
+msgstr "Deze IP-adressen worden nooit geblokkeerd of afgeremd. Voeg je eigen IP en uptime-monitor toe, zodat je jezelf niet buitensluit."
+
+#: admin/views/settings-page.php:237
+msgid "One IP address per line"
+msgstr "Eén IP-adres per regel"
+
+#: admin/views/settings-page.php:239
+msgid "Add my IP"
+msgstr "Mijn IP toevoegen"
+
+#. translators: %d: maximum number of IPs.
+#: admin/views/settings-page.php:244
+#, php-format
+msgid "Up to %d addresses."
+msgstr "Maximaal %d adressen."
+
+#: admin/views/settings-page.php:259
+msgid "Trusted Proxies"
+msgstr "Vertrouwde proxy's"
+
+#: admin/views/settings-page.php:259
+msgid "Only needed for a CDN or load balancer other than Cloudflare. One IP or range per line."
+msgstr "Alleen nodig voor een CDN of load balancer anders dan Cloudflare. Eén IP of bereik per regel."
+
+#. translators: %s: IP address
+#: admin/views/settings-page.php:265
+#, php-format
+msgid "Your IP as ScraperBlock sees it: %s"
+msgstr "Jouw IP zoals ScraperBlock het ziet: %s"
+
+#. translators: %s: IP address
+#: admin/views/settings-page.php:272
+#, php-format
+msgid "This request came through %s. If that is your CDN or load balancer, add it here, or all visitors are counted as that one address."
+msgstr "Dit verzoek kwam via %s. Is dat je CDN of load balancer, voeg het dan hier toe, anders tellen alle bezoekers als dat ene adres."
+
+#: admin/views/settings-page.php:284
+msgid "Save Settings"
+msgstr "Instellingen opslaan"
+
+#: admin/views/settings-page.php:287
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"
+
+#: admin/views/settings-page.php:290
+msgid "Close"
+msgstr "Sluiten"
+
+#. translators: %s: number of logged requests
+#: admin/views/settings-page.php:303
+#, php-format
+msgid "%s blocked request is in the log."
+msgid_plural "%s blocked requests are in the log."
+msgstr[0] "%s geblokkeerd verzoek in het logboek."
+msgstr[1] "%s geblokkeerde verzoeken in het logboek."
+
+#. translators: %s: number of logged requests
+#: admin/views/settings-page.php:304
+msgid "The newest entries come first."
+msgstr "De nieuwste regels staan bovenaan."
+
+#. translators: %s: number of logged requests
+#: admin/views/settings-page.php:306
+msgid "No blocked requests yet."
+msgstr "Nog geen geblokkeerde verzoeken."
+
+#: admin/views/settings-page.php:307
+msgid "They appear here when ScraperBlock blocks one."
+msgstr "Ze verschijnen hier zodra ScraperBlock er een blokkeert."
+
+#: admin/views/settings-page.php:319
+msgid "Basic Logs (last 50)"
+msgstr "Basislogboek (laatste 50)"
+
+#: admin/views/settings-page.php:319
+msgid "Review recent blocked requests for quick verification and tuning."
+msgstr "Bekijk recente blokkades om te controleren en bij te stellen."
+
+#: admin/views/settings-page.php:319
+msgid "Clear Logs"
+msgstr "Logboek wissen"
+
+#: admin/views/settings-page.php:323
+msgid "Logs cleared."
+msgstr "Logboek gewist."
+
+#: admin/views/settings-page.php:326
+msgid "No blocked requests yet - your site is clean or protection just started."
+msgstr "Nog geen geblokkeerde verzoeken: je site is schoon of de bescherming is net gestart."
+
+#: admin/views/settings-page.php:331
+msgid "Time"
+msgstr "Tijd"
+
+#: admin/views/settings-page.php:332
+msgid "Bot / User Agent"
+msgstr "Bot / User Agent"
+
+#: admin/views/settings-page.php:333
+msgid "IP Address"
+msgstr "IP-adres"
+
+#: admin/views/settings-page.php:334
+msgid "URL"
+msgstr "URL"
+
+#: admin/views/settings-page.php:335
+msgid "Action"
+msgstr "Actie"
+
+#. translators: %s: human-readable elapsed time (for example, "5 minutes").
+#: admin/views/settings-page.php:346
+#, php-format
+msgid "%s ago"
+msgstr "%s geleden"
+
+#: admin/views/tab-pro.php:11
+msgid "Get ScraperBlock PRO"
+msgstr "ScraperBlock PRO aanschaffen"
+
+#: admin/views/tab-pro.php:15
+msgid "A bot hides behind a normal browser name"
+msgstr "Een bot verschuilt zich achter een gewone browsernaam"
+
+#: admin/views/tab-pro.php:15
+msgid "It is only rate limited"
+msgstr "Hij wordt alleen afgeremd"
+
+#: admin/views/tab-pro.php:15
+msgid "A hidden trap link catches it if it follows it"
+msgstr "Een verborgen valstriklink vangt hem als hij die volgt"
+
+#: admin/views/tab-pro.php:16
+msgid "Attacks come from one country or network"
+msgstr "Aanvallen komen uit één land of netwerk"
+
+#: admin/views/tab-pro.php:16
+msgid "Block by bot name only"
+msgstr "Alleen op botnaam blokkeren"
+
+#: admin/views/tab-pro.php:16
+msgid "Block countries, IPs and ranges"
+msgstr "Landen, IP's en bereiken blokkeren"
+
+#: admin/views/tab-pro.php:17
+msgid "You need to show what was blocked"
+msgstr "Je moet tonen wat is geblokkeerd"
+
+#: admin/views/tab-pro.php:17
+msgid "The last 50 log entries"
+msgstr "De laatste 50 logregels"
+
+#: admin/views/tab-pro.php:17
+msgid "Full history with CSV export"
+msgstr "Volledige geschiedenis met CSV-export"
+
+#: admin/views/tab-pro.php:18
+msgid "Price bots hit your shop pages"
+msgstr "Prijsbots bestoken je winkelpagina's"
+
+#: admin/views/tab-pro.php:18
+msgid "One rate limit for every page"
+msgstr "Eén limiet voor alle pagina's"
+
+#: admin/views/tab-pro.php:18
+msgid "A stricter limit for catalog pages"
+msgstr "Een strengere limiet voor cataloguspagina's"
+
+#: admin/views/tab-pro.php:19
+msgid "A scraper copies your articles page by page"
+msgstr "Een scraper kopieert je artikelen pagina voor pagina"
+
+#: admin/views/tab-pro.php:19
+msgid "It reads the full text"
+msgstr "Hij leest de volledige tekst"
+
+#: admin/views/tab-pro.php:19
+msgid "Guests get a preview, and bulk readers are blocked"
+msgstr "Gasten zien een voorbeeld en massale lezers worden geblokkeerd"
+
+#: admin/views/tab-pro.php:24
+msgid "Blocking"
+msgstr "Blokkeren"
+
+#: admin/views/tab-pro.php:25
+msgid "150+ bot signatures and your own"
+msgstr "Meer dan 150 botsignaturen en die van jezelf"
+
+#: admin/views/tab-pro.php:26
+msgid "robots.txt, .htaccess and noai tags"
+msgstr "robots.txt, .htaccess en noai-tags"
+
+#: admin/views/tab-pro.php:27
+msgid "Honeypot traps and decoy content"
+msgstr "Honeypotvallen en lokinhoud"
+
+#: admin/views/tab-pro.php:28
+msgid "Country, IP and range blocking"
+msgstr "Blokkeren op land, IP en bereik"
+
+#: admin/views/tab-pro.php:29
+msgid "Block scheduling"
+msgstr "Geplande blokkades"
+
+#: admin/views/tab-pro.php:30
+#: admin/views/tab-pro.php:149
+msgid "Bulk-access detection"
+msgstr "Herkenning van massale toegang"
+
+#: admin/views/tab-pro.php:32
+msgid "Content"
+msgstr "Inhoud"
+
+#: admin/views/tab-pro.php:33
+msgid "Preview for guests, full text after login"
+msgstr "Voorbeeld voor gasten, volledige tekst na inloggen"
+
+#: admin/views/tab-pro.php:35
+msgid "Store"
+msgstr "Winkel"
+
+#: admin/views/tab-pro.php:36
+msgid "Basic rate limiting"
+msgstr "Basisbeperking van verzoeken"
+
+#: admin/views/tab-pro.php:37
+msgid "Stricter limit for WooCommerce catalog pages"
+msgstr "Strengere limiet voor WooCommerce-cataloguspagina's"
+
+#: admin/views/tab-pro.php:39
+msgid "Reports"
+msgstr "Rapporten"
+
+#: admin/views/tab-pro.php:40
+msgid "Last 50 blocked requests"
+msgstr "Laatste 50 geblokkeerde verzoeken"
+
+#: admin/views/tab-pro.php:41
+msgid "Full log, 90-day charts and CSV export"
+msgstr "Volledig logboek, grafieken over 90 dagen en CSV-export"
+
+#: admin/views/tab-pro.php:42
+msgid "Email alerts"
+msgstr "E-mailwaarschuwingen"
+
+#: admin/views/tab-pro.php:47
+msgid "Do I lose my current settings?"
+msgstr "Raak ik mijn huidige instellingen kwijt?"
+
+#: admin/views/tab-pro.php:47
+msgid "No. PRO uses the same settings as the free plugin."
+msgstr "Nee. PRO gebruikt dezelfde instellingen als de gratis plugin."
+
+#: admin/views/tab-pro.php:48
+msgid "Does the free plugin keep working?"
+msgstr "Blijft de gratis plugin werken?"
+
+#: admin/views/tab-pro.php:48
+msgid "Yes. Nothing in the free plugin is limited or time-bound."
+msgstr "Ja. Niets in de gratis plugin is beperkt of tijdgebonden."
+
+#: admin/views/tab-pro.php:49
+msgid "Will it block real visitors?"
+msgstr "Worden echte bezoekers geblokkeerd?"
+
+#: admin/views/tab-pro.php:49
+msgid "Signed-in users are not rate limited, and addresses on your whitelist are never blocked."
+msgstr "Ingelogde gebruikers worden niet afgeremd en adressen op je veilige lijst worden nooit geblokkeerd."
+
+#: admin/views/tab-pro.php:50
+msgid "Do I need an Apache server?"
+msgstr "Heb ik een Apache-server nodig?"
+
+#: admin/views/tab-pro.php:50
+msgid "Only for .htaccess blocking. Everything else works on any server."
+msgstr "Alleen voor blokkeren via .htaccess. De rest werkt op elke server."
+
+#: admin/views/tab-pro.php:53
+msgid "Yes"
+msgstr "Ja"
+
+#: admin/views/tab-pro.php:54
+msgid "No"
+msgstr "Nee"
+
+#: admin/views/tab-pro.php:61
+msgid "New customer offer"
+msgstr "Aanbieding voor nieuwe klanten"
+
+#: admin/views/tab-pro.php:62
+msgid "Take 20% off your first order"
+msgstr "20% korting op je eerste bestelling"
+
+#: admin/views/tab-pro.php:63
+msgid "Enter the code at checkout. One use for each customer. Not valid on sale items."
+msgstr "Vul de code in bij het afrekenen. Eenmaal per klant. Niet geldig op afgeprijsde artikelen."
+
+#: admin/views/tab-pro.php:67
+msgid "Coupon code"
+msgstr "Kortingscode"
+
+#: admin/views/tab-pro.php:68
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: admin/views/tab-pro.php:68
+msgid "Copy code"
+msgstr "Code kopiëren"
+
+#: admin/views/tab-pro.php:76
+msgid "ScraperBlock PRO"
+msgstr "ScraperBlock PRO"
+
+#: admin/views/tab-pro.php:77
+msgid "Stop the bots that slip through"
+msgstr "Stop de bots die erdoor glippen"
+
+#: admin/views/tab-pro.php:78
+msgid "Add a content preview gate, bulk-access detection, traps and full reports to the protection you already have."
+msgstr "Voeg aan je bescherming een inhoudsvoorbeeld, herkenning van massale toegang, valstrikken en volledige rapporten toe."
+
+#: admin/views/tab-pro.php:81
+msgid "See what's included"
+msgstr "Bekijk wat erin zit"
+
+#: admin/views/tab-pro.php:84
+#: admin/views/tab-pro.php:230
+msgid "14-day money-back guarantee"
+msgstr "14 dagen geld-terug-garantie"
+
+#: admin/views/tab-pro.php:85
+#: admin/views/tab-pro.php:231
+msgid "Priority email support"
+msgstr "E-mailsupport met voorrang"
+
+#: admin/views/tab-pro.php:92
+msgid "Sample"
+msgstr "Voorbeeld"
+
+#: admin/views/tab-pro.php:93
+msgid "Honeypot trap"
+msgstr "Honeypotval"
+
+#: admin/views/tab-pro.php:93
+msgid "Followers are blocked for 1 hour"
+msgstr "Volgers worden 1 uur geblokkeerd"
+
+#: admin/views/tab-pro.php:93
+#: admin/views/tab-pro.php:94
+#: admin/views/tab-pro.php:95
+msgid "Active"
+msgstr "Actief"
+
+#: admin/views/tab-pro.php:94
+msgid "Country blocking"
+msgstr "Blokkeren per land"
+
+#: admin/views/tab-pro.php:94
+msgid "Chosen countries are blocked"
+msgstr "Gekozen landen worden geblokkeerd"
+
+#: admin/views/tab-pro.php:95
+msgid "Catalog rate limit"
+msgstr "Cataloguslimiet"
+
+#: admin/views/tab-pro.php:95
+msgid "Stricter on shop pages"
+msgstr "Strenger op winkelpagina's"
+
+#: admin/views/tab-pro.php:97
+msgid "Blocked this week"
+msgstr "Deze week geblokkeerd"
+
+#: admin/views/tab-pro.php:101
+msgid "Runs on your site"
+msgstr "Draait op je eigen site"
+
+#: admin/views/tab-pro.php:102
+msgid "Bot blocked"
+msgstr "Bot geblokkeerd"
+
+#: admin/views/tab-pro.php:102
+msgid "It followed the hidden link"
+msgstr "Hij volgde de verborgen link"
+
+#: admin/views/tab-pro.php:107
+msgid "Catch hidden bots"
+msgstr "Vang verborgen bots"
+
+#: admin/views/tab-pro.php:107
+msgid "Traps for crawlers that ignore your rules"
+msgstr "Vallen voor crawlers die je regels negeren"
+
+#: admin/views/tab-pro.php:108
+msgid "Block by place"
+msgstr "Blokkeer op plaats"
+
+#: admin/views/tab-pro.php:108
+msgid "Countries, IP addresses and ranges"
+msgstr "Landen, IP-adressen en bereiken"
+
+#: admin/views/tab-pro.php:109
+msgid "See the whole story"
+msgstr "Zie het hele verhaal"
+
+#: admin/views/tab-pro.php:109
+msgid "Full logs, charts and CSV export"
+msgstr "Volledige logboeken, grafieken en CSV-export"
+
+#: admin/views/tab-pro.php:113
+msgid "Before and after"
+msgstr "Voor en na"
+
+#: admin/views/tab-pro.php:114
+msgid "Block more than just bot names"
+msgstr "Blokkeer meer dan alleen botnamen"
+
+#: admin/views/tab-pro.php:120
+msgid "Your situation"
+msgstr "Jouw situatie"
+
+#: admin/views/tab-pro.php:121
+#: admin/views/tab-pro.php:129
+msgid "With Free"
+msgstr "Met Free"
+
+#: admin/views/tab-pro.php:122
+#: admin/views/tab-pro.php:130
+msgid "With PRO"
+msgstr "Met PRO"
+
+#: admin/views/tab-pro.php:138
+msgid "What you unlock"
+msgstr "Wat je ontgrendelt"
+
+#: admin/views/tab-pro.php:139
+msgid "More ways to stop scrapers"
+msgstr "Meer manieren om scrapers te stoppen"
+
+#: admin/views/tab-pro.php:143
+msgid "Content preview gate"
+msgstr "Inhoudsvoorbeeld"
+
+#: admin/views/tab-pro.php:144
+msgid "Guests read the start of a post, then log in for the rest. The rest is never sent to them."
+msgstr "Gasten lezen het begin van een bericht en loggen in voor de rest. De rest wordt nooit naar hen verzonden."
+
+#: admin/views/tab-pro.php:145
+msgid "Guest"
+msgstr "Gast"
+
+#: admin/views/tab-pro.php:145
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#: admin/views/tab-pro.php:146
+msgid "Signed-in member"
+msgstr "Ingelogd lid"
+
+#: admin/views/tab-pro.php:146
+msgid "Full post"
+msgstr "Volledig bericht"
+
+#: admin/views/tab-pro.php:150
+msgid "Blocks a visitor who opens far more different pages than a person would."
+msgstr "Blokkeert een bezoeker die veel meer verschillende pagina's opent dan een mens."
+
+#: admin/views/tab-pro.php:151
+msgid "Normal reading"
+msgstr "Normaal lezen"
+
+#: admin/views/tab-pro.php:151
+msgid "Allowed"
+msgstr "Toegestaan"
+
+#: admin/views/tab-pro.php:152
+msgid "Hundreds of pages in minutes"
+msgstr "Honderden pagina's in minuten"
+
+#: admin/views/tab-pro.php:152
+#: admin/views/tab-pro.php:158
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+#: admin/views/tab-pro.php:155
+msgid "Honeypot traps"
+msgstr "Honeypotvallen"
+
+#: admin/views/tab-pro.php:156
+msgid "A hidden link that only bots follow. Whoever follows it is blocked for an hour."
+msgstr "Een verborgen link die alleen bots volgen. Wie hem volgt, wordt een uur geblokkeerd."
+
+#: admin/views/tab-pro.php:157
+msgid "Real visitor"
+msgstr "Echte bezoeker"
+
+#: admin/views/tab-pro.php:157
+msgid "Never sees it"
+msgstr "Ziet hem nooit"
+
+#: admin/views/tab-pro.php:158
+msgid "Scraper"
+msgstr "Scraper"
+
+#: admin/views/tab-pro.php:161
+msgid "Country and IP blocking"
+msgstr "Blokkeren op land en IP"
+
+#: admin/views/tab-pro.php:162
+msgid "Block countries, single addresses or whole ranges. Your whitelist always wins."
+msgstr "Blokkeer landen, losse adressen of hele bereiken. Je veilige lijst wint altijd."
+
+#: admin/views/tab-pro.php:163
+msgid "China"
+msgstr "China"
+
+#: admin/views/tab-pro.php:163
+msgid "203.0.113.10"
+msgstr "203.0.113.10"
+
+#: admin/views/tab-pro.php:163
+msgid "198.51.100.0/24"
+msgstr "198.51.100.0/24"
+
+#: admin/views/tab-pro.php:166
+msgid "Decoy content"
+msgstr "Lokinhoud"
+
+#: admin/views/tab-pro.php:167
+msgid "Send matched bots decoy text instead of your real page."
+msgstr "Stuur herkende bots loktekst in plaats van je echte pagina."
+
+#: admin/views/tab-pro.php:168
+msgid "A visitor gets"
+msgstr "Een bezoeker krijgt"
+
+#: admin/views/tab-pro.php:168
+msgid "Your page"
+msgstr "Je pagina"
+
+#: admin/views/tab-pro.php:169
+msgid "A blocked bot gets"
+msgstr "Een geblokkeerde bot krijgt"
+
+#: admin/views/tab-pro.php:169
+msgid "Decoy text"
+msgstr "Loktekst"
+
+#: admin/views/tab-pro.php:172
+msgid "Reports and alerts"
+msgstr "Rapporten en waarschuwingen"
+
+#: admin/views/tab-pro.php:173
+msgid "7, 30 and 90 day trends, top reasons and countries, CSV export and email alerts. Sample data shown."
+msgstr "Trends over 7, 30 en 90 dagen, belangrijkste redenen en landen, CSV-export en e-mailwaarschuwingen. Voorbeeldgegevens."
+
+#: admin/views/tab-pro.php:179
+msgid "Compare"
+msgstr "Vergelijken"
+
+#: admin/views/tab-pro.php:180
+msgid "Free vs PRO, side by side"
+msgstr "Free en PRO naast elkaar"
+
+#: admin/views/tab-pro.php:186
+msgid "Feature"
+msgstr "Functie"
+
+#: admin/views/tab-pro.php:187
+msgid "Free"
+msgstr "Free"
+
+#: admin/views/tab-pro.php:187
+msgid "Your plan"
+msgstr "Jouw pakket"
+
+#: admin/views/tab-pro.php:188
+msgid "PRO"
+msgstr "PRO"
+
+#: admin/views/tab-pro.php:188
+msgid "Recommended"
+msgstr "Aanbevolen"
+
+#: admin/views/tab-pro.php:210
+msgid "Questions before you buy"
+msgstr "Vragen vóór je koopt"
+
+#: admin/views/tab-pro.php:227
+msgid "Give scrapers a harder time."
+msgstr "Maak het scrapers moeilijker."
+
+#: admin/views/tab-pro.php:228
+msgid "Your current settings move to PRO."
+msgstr "Je huidige instellingen gaan mee naar PRO."
+
+#: admin/views/tab-pro.php:233
+msgid "Get started with PRO"
+msgstr "Aan de slag met PRO"
+
+#: includes/class-scraperblock-rules.php:128
+msgid "SEO & marketing tools"
+msgstr "SEO- en marketingtools"
+
+#: includes/class-scraperblock-rules.php:129
+msgid "Backlink and keyword crawlers such as SemrushBot and AhrefsBot."
+msgstr "Backlink- en zoekwoordcrawlers zoals SemrushBot en AhrefsBot."
+
+#: includes/class-scraperblock-rules.php:133
+msgid "Regional search engines"
+msgstr "Regionale zoekmachines"
+
+#: includes/class-scraperblock-rules.php:134
+msgid "Yandex, Baidu, Sogou, Qwant and similar search engine crawlers."
+msgstr "Yandex, Baidu, Sogou, Qwant en vergelijkbare zoekmachinecrawlers."
+
+#: includes/class-scraperblock-rules.php:138
+msgid "Social link previews"
+msgstr "Linkvoorbeelden op sociale media"
+
+#: includes/class-scraperblock-rules.php:139
+msgid "Facebook, LinkedIn, Slack and Discord fetch your page to show a link preview when someone shares it."
+msgstr "Facebook, LinkedIn, Slack en Discord halen je pagina op om een voorbeeld te tonen als iemand die deelt."
+
+#: includes/class-scraperblock-rules.php:143
+msgid "Web archives"
+msgstr "Webarchieven"
+
+#: includes/class-scraperblock-rules.php:144
+msgid "Internet Archive crawlers that keep public copies of your pages."
+msgstr "Crawlers van Internet Archive die openbare kopieën van je pagina's bewaren."
+
+#: includes/class-scraperblock-rules.php:148
+msgid "Scripts, libraries & headless browsers"
+msgstr "Scripts, bibliotheken en headless browsers"
+
+#: includes/class-scraperblock-rules.php:149
+msgid "curl, Wget, Python, Perl, Java and Go HTTP libraries, Scrapy and headless browsers. Allow only if you run your own scripts or monitors."
+msgstr "HTTP-bibliotheken van curl, Wget, Python, Perl, Java en Go, Scrapy en headless browsers. Sta ze alleen toe als je eigen scripts of monitors draait."
+
+#: includes/class-scraperblock-rules.php:160
+msgid "Site copiers & offline browsers"
+msgstr "Sitekopieerders en offline browsers"
+
+#: includes/class-scraperblock-rules.php:161
+msgid "HTTrack, WebCopier, Teleport, Offline Explorer, SiteSucker and similar tools that download a whole site."
+msgstr "HTTrack, WebCopier, Teleport, Offline Explorer, SiteSucker en vergelijkbare tools die een hele site downloaden."
+
+#: includes/class-scraperblock-rules.php:165
+msgid "Outdated browser strings"
+msgstr "Verouderde browserkenmerken"
+
+#: includes/class-scraperblock-rules.php:166
+msgid "Internet Explorer 5 and 6 and Mozilla 2 and 3 identifiers. No real visitor uses these today, but old scrapers still pretend to."
+msgstr "Kenmerken van Internet Explorer 5 en 6 en Mozilla 2 en 3. Geen echte bezoeker gebruikt die nu nog, maar oude scrapers doen nog alsof."
+
+#: includes/class-scraperblock-rules.php:170
+msgid "Data brokers & monitoring"
+msgstr "Datahandelaren en monitoring"
+
+#: includes/class-scraperblock-rules.php:171
+msgid "Lead-data, email harvesting, media monitoring and plagiarism-checker crawlers."
+msgstr "Crawlers voor leadgegevens, e-mails verzamelen, mediamonitoring en plagiaatcontrole."
+
+#: public/class-scraperblock-public.php:104
+#: public/class-scraperblock-public.php:152
+msgid "403 Forbidden: Request blocked by ScraperBlock."
+msgstr "403 Verboden: verzoek geblokkeerd door ScraperBlock."
+
+#: public/class-scraperblock-public.php:150
+msgid "429 Too Many Requests: Please slow down and try again in a minute."
+msgstr "429 Te veel verzoeken: doe rustiger en probeer het over een minuut opnieuw."
+
+#. translators: %s: ScraperBlock Pro plugin URL
+#: windcodex-scraperblock.php:55
+msgid "<strong>WindCodex ScraperBlock</strong> cannot be activated while <strong>ScraperBlock Pro</strong> is active."
+msgstr "<strong>WindCodex ScraperBlock</strong> kan niet worden geactiveerd zolang <strong>ScraperBlock Pro</strong> actief is."
